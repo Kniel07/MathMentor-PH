@@ -51,6 +51,9 @@ export function DashboardView({ challenges }: { challenges: DailyChallenge[] }) 
 
   const now = new Date();
   const s = summarize(state, getLessons(), now);
+  // Shown when nothing is in progress: weak-topic lessons first, then unstarted ones.
+  const upNext = s.continueLesson ? null : (s.recommended[0] ?? null);
+  const moreLessons = s.recommended.filter((l) => l !== upNext);
   const name = state.profile.displayName.trim();
   const challenge = challenges[dailyIndex(challenges.length, now)] ?? null;
 
@@ -97,8 +100,14 @@ export function DashboardView({ challenges }: { challenges: DailyChallenge[] }) 
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle>Continue learning</CardTitle>
-            <CardDescription>Pick up where you left off.</CardDescription>
+            <CardTitle>{s.continueLesson || !upNext ? "Continue learning" : "Up next"}</CardTitle>
+            <CardDescription>
+              {s.continueLesson
+                ? "Pick up where you left off."
+                : upNext
+                  ? "No lesson in progress — here is a good one to start."
+                  : "Pick up where you left off."}
+            </CardDescription>
           </CardHeader>
           <CardContent>
             {s.continueLesson ? (
@@ -117,6 +126,27 @@ export function DashboardView({ challenges }: { challenges: DailyChallenge[] }) 
                     Resume <ArrowRight />
                   </Link>
                 </Button>
+              </div>
+            ) : upNext ? (
+              <div className="flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-start gap-3">
+                  <BookOpen className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+                  <div>
+                    <p className="font-medium">{upNext.title}</p>
+                    <p className="text-sm text-muted-foreground">{upNext.summaryLine}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">About {upNext.estimatedMinutes} min</p>
+                  </div>
+                </div>
+                <div className="flex shrink-0 gap-2">
+                  <Button asChild>
+                    <Link href={lessonHref(upNext)}>
+                      Start <ArrowRight />
+                    </Link>
+                  </Button>
+                  <Button asChild variant="outline">
+                    <Link href="/curriculum">Browse</Link>
+                  </Button>
+                </div>
               </div>
             ) : (
               <EmptyState
@@ -187,9 +217,9 @@ export function DashboardView({ challenges }: { challenges: DailyChallenge[] }) 
                 })}
               </div>
             )}
-            {s.recommended.length > 0 ? (
+            {moreLessons.length > 0 ? (
               <ul className="space-y-2">
-                {s.recommended.map((l) => (
+                {moreLessons.map((l) => (
                   <li key={l.slug}>
                     <Link
                       href={lessonHref(l)}
@@ -201,6 +231,8 @@ export function DashboardView({ challenges }: { challenges: DailyChallenge[] }) 
                   </li>
                 ))}
               </ul>
+            ) : upNext ? (
+              <p className="text-sm text-muted-foreground">Start with the lesson under Up next.</p>
             ) : (
               <p className="text-sm text-muted-foreground">
                 You have completed every available lesson. More lessons are being authored.

@@ -22,7 +22,11 @@ Legend: ✅ done · 🟡 partial · ⬜ not started
 - ✅ Department → subject → topic map for all 10 departments, stage-tagged
 - ✅ Lesson model (12 sections) and reader with KaTeX, table of contents, bookmarking, completion
 - ✅ Framework references without invented competency codes
-- 🟡 Lesson content: 2 of 264 topics (Quadratic formula, Pythagorean theorem)
+- ✅ Curriculum search (subjects, topics, lessons; works offline)
+- ✅ Lesson graphs from data (function plots, right-triangle diagrams), checked by tests
+- 🟡 Lesson content: 10 of 264 topics — GCF & LCM, linear equations, quadratic formula, Pythagorean theorem,
+  right-triangle trigonometry, composition of functions, mean/median/mode, permutations & combinations,
+  derivative rules, writing learning objectives (no lessons yet in Advanced College Mathematics or Word Problem Mastery, which uses problems)
 - ⬜ Filipino translations
 - ⬜ Verified DepEd/CHED competency codes per lesson
 
@@ -36,8 +40,8 @@ Legend: ✅ done · 🟡 partial · ⬜ not started
 
 ## Phase 4 — Problem Solving
 
-- ✅ 10-part word-problem format with verification (9 problems across 9 categories)
-- ⬜ Remaining 9 word-problem categories and Challenge-level problems
+- ✅ 10-part word-problem format with verification (21 problems covering all 18 categories and all 4 difficulty levels)
+- ⬜ More Challenge-level problems (currently 1)
 - ⬜ Randomized problem generation with validity constraints
 - ⬜ Symbolic equation solver with verified steps
 

@@ -8,10 +8,12 @@
  *  - RSC data:  network first, cache fallback (client-side navigation)
  *  - /_next/static and /icons: cache first (file names are content-hashed)
  *
- * Bump VERSION when this file's logic changes; old caches are removed on
- * activate. Learner data lives in localStorage and is never touched here.
+ * Bump VERSION when this file's logic changes or when a release adds pages
+ * (lessons, problems) that already-installed devices should download for
+ * offline use; old caches are removed on activate. Learner data lives in
+ * localStorage and is never touched here.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const PAGES = `mathmentor-pages-${VERSION}`;
 const ASSETS = `mathmentor-assets-${VERSION}`;
 

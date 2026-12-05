@@ -210,3 +210,301 @@ describe("mathematical verification", () => {
     expect(51 * 98).toBe(4998);
   });
 });
+
+describe("mathematical verification — Phase 2 lessons", () => {
+  const near = (a: number, b: number, eps = 1e-9) => Math.abs(a - b) < eps;
+  const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+  const lcm = (...ns: number[]) => ns.reduce((a, b) => (a * b) / gcd(a, b));
+  const fact = (n: number): number => (n <= 1 ? 1 : n * fact(n - 1));
+  const P = (n: number, r: number) => fact(n) / fact(n - r);
+  const C = (n: number, r: number) => {
+    let out = 1;
+    for (let i = 1; i <= r; i++) out = (out * (n - r + i)) / i;
+    return Math.round(out);
+  };
+  const deg = (d: number) => (d * Math.PI) / 180;
+  const toDeg = (r: number) => (r * 180) / Math.PI;
+  const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  const median = (xs: number[]) => {
+    const s = [...xs].sort((a, b) => a - b);
+    const m = s.length / 2;
+    return s.length % 2 ? s[Math.floor(m)] : (s[m - 1] + s[m]) / 2;
+  };
+  const modes = (xs: number[]) => {
+    const counts = new Map<number, number>();
+    for (const x of xs) counts.set(x, (counts.get(x) ?? 0) + 1);
+    const top = Math.max(...counts.values());
+    return [...counts].filter(([, c]) => c === top && top > 1).map(([v]) => v).sort((a, b) => a - b);
+  };
+  /** Symmetric difference quotient, used as an independent derivative check. */
+  const dq = (f: (x: number) => number, x: number, h = 1e-4) => (f(x + h) - f(x - h)) / (2 * h);
+
+  it("GCF and LCM lesson", () => {
+    expect(gcd(84, 90)).toBe(6);
+    expect(lcm(84, 90)).toBe(1260);
+    expect(gcd(252, 198)).toBe(18);
+    expect(lcm(252, 198)).toBe(2772);
+    expect(lcm(12, 18)).toBe(36);
+    expect(gcd(48, 72)).toBe(24);
+    expect((48 + 72) / 24).toBe(5);
+    // practice
+    expect(gcd(36, 60)).toBe(12);
+    expect(lcm(8, 12)).toBe(24);
+    expect(gcd(105, 45)).toBe(15);
+    expect(432 / 6).toBe(72);
+    // quiz
+    expect(lcm(4, 6, 10)).toBe(60);
+    expect(gcd(2 ** 3 * 3 ** 2 * 5, 2 ** 2 * 3 ** 4 * 7)).toBe(36);
+    expect(gcd(240, 360)).toBe(120);
+    expect(lcm(15, 20, 25)).toBe(300); // 300 min after noon = 5:00 PM
+  });
+
+  it("linear equations lesson", () => {
+    const check = (lhs: (x: number) => number, rhs: (x: number) => number, x: number) =>
+      expect(near(lhs(x), rhs(x))).toBe(true);
+    check((x) => 3 * x - 7, () => 11, 6);
+    check((x) => 5 * x + 3, (x) => 2 * x - 9, -4);
+    check((x) => x / 3 + (x - 1) / 2, () => 4, 27 / 5);
+    check((x) => 4 * x + 5, () => 21, 4);
+    check((x) => 7 - 2 * x, () => 15, -4);
+    check((x) => 3 * (x - 2), (x) => 2 * (x + 1), 8);
+    check((x) => x / 4 - 2, () => 1, 12);
+    check((x) => 0.5 * x + 1.2, () => 3.7, 5);
+    check((x) => 2 * (3 * x - 1) - 4, (x) => 5 * x + 3, 9);
+    // 3x + 1 = 3x - 4 has no solution: the difference is constant 5
+    for (const x of [-3, 0, 2, 10]) expect(3 * x + 1 - (3 * x - 4)).toBe(5);
+    // h = 2A/b solves A = bh/2
+    expect(near(0.5 * 6 * ((2 * 21) / 6), 21)).toBe(true);
+  });
+
+  it("right-triangle trigonometry lesson", () => {
+    expect(5 ** 2 + 12 ** 2).toBe(13 ** 2);
+    expect((20 * Math.sin(deg(35))).toFixed(2)).toBe("11.47");
+    expect((20 * Math.cos(deg(35))).toFixed(2)).toBe("16.38");
+    expect(toDeg(Math.atan(0.7)).toFixed(1)).toBe("35.0");
+    expect(near(Math.sin(deg(30)), 0.5)).toBe(true);
+    expect(near(Math.tan(deg(45)), 1)).toBe(true);
+    // practice
+    expect(Math.sqrt(17 ** 2 - 8 ** 2)).toBe(15);
+    expect(near(Math.tan(deg(60)), Math.sqrt(3))).toBe(true);
+    expect(near(10 * Math.cos(deg(60)), 5)).toBe(true);
+    expect(near(toDeg(Math.asin(9 / 18)), 30)).toBe(true);
+    // quiz
+    expect(toDeg(Math.atan(1 / 12)).toFixed(2)).toBe("4.76");
+    expect(toDeg(Math.asin(1 / 12)).toFixed(2)).toBe("4.78"); // the distractor
+    expect((6 * Math.sin(deg(70))).toFixed(2)).toBe("5.64");
+    expect(near(Math.cos(deg(45)), Math.SQRT2 / 2)).toBe(true);
+    const adj = Math.sqrt(5 ** 2 - 3 ** 2);
+    expect(3 / adj).toBe(0.75);
+  });
+
+  it("composition of functions lesson", () => {
+    const f = (x: number) => 2 * x + 3;
+    const g = (x: number) => x * x;
+    for (const x of [-2, 0, 1, 3.5]) {
+      expect(near(f(g(x)), 2 * x * x + 3)).toBe(true);
+      expect(near(g(f(x)), 4 * x * x + 12 * x + 9)).toBe(true);
+    }
+    expect(f(g(1))).toBe(5);
+    expect(g(f(1))).toBe(25);
+    // practice
+    expect(3 * 2 + 1).toBe(7);
+    expect(3 * (2 + 1)).toBe(9);
+    for (const x of [-1, 0, 4]) expect((x - 3) ** 2).toBe(x * x - 6 * x + 9);
+    // quiz
+    const F = (x: number) => 2 * x - 1;
+    const G = (x: number) => x * x + 1;
+    for (const x of [-2, 0, 1.5, 3]) {
+      expect(near(F(G(x)), 2 * x * x + 1)).toBe(true);
+      expect(near(G(F(x)), 4 * x * x - 4 * x + 2)).toBe(true);
+      const h = (t: number) => 3 * t + 2;
+      expect(h(h(x))).toBeCloseTo(9 * x + 8, 12);
+    }
+  });
+
+  it("measures of central tendency lesson", () => {
+    const quiz = [12, 15, 15, 18, 20, 9, 16];
+    expect(mean(quiz)).toBe(15);
+    expect(median(quiz)).toBe(15);
+    expect(modes(quiz)).toEqual([15]);
+    const even = [4, 8, 6, 10, 2, 8];
+    expect(mean(even).toFixed(2)).toBe("6.33");
+    expect(median(even)).toBe(7);
+    expect(modes(even)).toEqual([8]);
+    const salaries = [15000, 16000, 17000, 18000, 120000];
+    expect(mean(salaries)).toBe(37200);
+    expect(median(salaries)).toBe(17000);
+    expect(mean(salaries.slice(0, 4))).toBe(16500);
+    expect(median(salaries.slice(0, 4))).toBe(16500);
+    expect(near((3 * 1.5 + 2 * 2.0) / 5, 1.7)).toBe(true);
+    // practice
+    expect(mean([3, 7, 8, 10, 12])).toBe(8);
+    expect(median([11, 3, 7, 5])).toBe(6);
+    expect(modes([2, 3, 3, 5, 5, 7])).toEqual([3, 5]);
+    expect(4 * 15 - (10 + 12 + 20)).toBe(18);
+    // quiz
+    const base = [5, 5, 6, 8, 11];
+    expect(mean(base)).toBe(7);
+    const withOutlier = [...base, 30];
+    expect(mean(withOutlier).toFixed(2)).toBe("10.83");
+    expect(median(withOutlier)).toBe(7);
+    expect(modes(withOutlier)).toEqual([5]);
+    expect(Math.abs(mean(withOutlier) - mean(base))).toBeGreaterThan(Math.abs(median(withOutlier) - median(base)));
+    expect((3 * 2.0 + 1 * 1.0) / 4).toBe(1.75);
+    expect(median([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])).toBe(5.5);
+  });
+
+  it("the composition lesson's coupon example is computed both ways", () => {
+    // p = 20% discount, d = ₱100 coupon
+    const d = (x: number) => x - 100;
+    const p = (x: number) => 0.8 * x;
+    expect(p(d(1000))).toBe(720);
+    expect(d(p(1000))).toBe(700);
+  });
+
+  it("permutations and combinations lesson", () => {
+    expect(P(10, 3)).toBe(720);
+    expect(C(10, 3)).toBe(120);
+    expect(C(10, 3) * fact(3)).toBe(P(10, 3));
+    expect(C(4, 2) * C(5, 2)).toBe(60);
+    const byGirls = [0, 1, 2, 3, 4].map((k) => C(4, k) * C(5, 4 - k));
+    expect(byGirls).toEqual([5, 40, 60, 20, 1]);
+    expect(byGirls.reduce((a, b) => a + b)).toBe(C(9, 4));
+    expect(42 * 41 * 40 * 39 * 38 * 37).toBe(3_776_965_920);
+    expect(C(42, 6)).toBe(5_245_786);
+    expect((1 / C(42, 6)).toExponential(1)).toBe("1.9e-7");
+    expect(C(8, 2)).toBe(28);
+    // practice
+    expect(C(6, 2)).toBe(15);
+    expect(P(5, 2)).toBe(20);
+    expect(C(10, 8)).toBe(45);
+    expect(C(7, 2)).toBe(21);
+    // quiz
+    expect(C(10, 2) - 10).toBe(35);
+    expect(C(8, 3)).toBe(56);
+    expect(fact(4)).toBe(24);
+    expect(C(5, 2)).toBe(10);
+  });
+
+  it("derivative rules lesson", () => {
+    const f1 = (x: number) => 3 * x ** 4 - 5 * x ** 2 + 7 * x - 2;
+    const f1p = (x: number) => 12 * x ** 3 - 10 * x + 7;
+    for (const x of [-1.5, 0, 1, 2]) expect(dq(f1, x)).toBeCloseTo(f1p(x), 5);
+    expect(((f1(1.001) - f1(0.999)) / 0.002).toFixed(3)).toBe("9.000");
+    expect(f1p(1)).toBe(9);
+    const g = (x: number) => Math.sqrt(x) + 1 / x ** 2;
+    const gp = (x: number) => 1 / (2 * Math.sqrt(x)) - 2 / x ** 3;
+    for (const x of [0.5, 1, 4]) expect(dq(g, x, 1e-5)).toBeCloseTo(gp(x), 5);
+    expect(gp(1)).toBe(-1.5);
+    expect(((g(1.001) - g(0.999)) / 0.002).toFixed(3)).toBe("-1.500");
+    // tangent to y = x^3 - 2x at x = 1 is y = x - 2
+    const y = (x: number) => x ** 3 - 2 * x;
+    expect(y(1)).toBe(-1);
+    expect(dq(y, 1)).toBeCloseTo(1, 6);
+    for (const x of [-3, -2, 0, 1, 2.5]) expect(near(y(x) - (x - 2), (x - 1) ** 2 * (x + 2))).toBe(true);
+    // projectile
+    const s = (t: number) => -4.9 * t * t + 19.6 * t + 1;
+    expect(near(-9.8 * 2 + 19.6, 0)).toBe(true);
+    expect(s(2)).toBeCloseTo(20.6, 10);
+    expect(s(1.9).toFixed(3)).toBe("20.551");
+    expect(s(2.1).toFixed(3)).toBe("20.551");
+    // practice
+    expect(dq((x) => x ** 7, 1.3)).toBeCloseTo(7 * 1.3 ** 6, 5);
+    expect(dq((x) => 5 * x ** 3 - 4 * x, 2)).toBeCloseTo(15 * 4 - 4, 5);
+    expect(dq((x) => 1 / x, 2)).toBeCloseTo(-1 / 4, 6);
+    expect(dq((x) => x * x, 3)).toBeCloseTo(6, 6);
+    // quiz
+    expect(dq((x) => 2 * Math.sqrt(x), 4)).toBeCloseTo(1 / Math.sqrt(4), 6);
+    expect(4 * 2 ** 3 - 6 * 2).toBe(20);
+    expect(dq((x) => x * x, 2)).toBeCloseTo(4, 6);
+    expect(4 * 2 - 4).toBe(4);
+    expect(dq((x) => x ** 3 * x ** 2, 1.2)).toBeCloseTo(5 * 1.2 ** 4, 5);
+  });
+});
+
+describe("lesson visuals", () => {
+  it("every plot expression compiles and every labelled point lies on a curve", async () => {
+    const { compileExpression } = await import("@/lib/math/expression");
+    for (const lesson of lessons) {
+      const v = lesson.visual;
+      if (v?.kind !== "plot") continue;
+      const fns = v.curves.map((c) => compileExpression(c.expr));
+      expect(v.x[0]).toBeLessThan(v.x[1]);
+      expect(v.y[0]).toBeLessThan(v.y[1]);
+      for (const pt of v.points ?? []) {
+        const onCurve = fns.some((fn) => Math.abs(fn(pt.x) - pt.y) < 1e-9);
+        expect(onCurve, `${lesson.slug}: point (${pt.x}, ${pt.y})`).toBe(true);
+        expect(pt.x >= v.x[0] && pt.x <= v.x[1] && pt.y >= v.y[0] && pt.y <= v.y[1]).toBe(true);
+      }
+    }
+  });
+});
+
+describe("word problems — coverage and Phase 2 verification", () => {
+  const near = (a: number, b: number, eps = 1e-9) => Math.abs(a - b) < eps;
+
+  it("every category has at least one problem", () => {
+    const used = new Set(wordProblems.map((p) => p.category));
+    for (const c of wordProblemCategories) expect(used.has(c.id), c.id).toBe(true);
+  });
+
+  it("number problems", () => {
+    expect(12 + (2 * 12 + 5)).toBe(41);
+    const twoDigit = [];
+    for (let t = 1; t <= 9; t++)
+      for (let u = 0; u <= 9; u++) if (t + u === 11 && 10 * u + t - (10 * t + u) === 27) twoDigit.push(10 * t + u);
+    expect(twoDigit).toEqual([47]);
+  });
+
+  it("percentage, profit-loss, and business problems", () => {
+    expect(near(1275 / 0.85, 1500)).toBe(true);
+    expect(1500 - 0.15 * 1500).toBe(1275);
+    expect(1275 * 1.15).toBe(1466.25); // the stated wrong approach
+    expect(24 * 20 - 360).toBe(120);
+    expect(((120 / 360) * 100).toFixed(1)).toBe("33.3");
+    expect(360 / 20).toBe(18);
+    expect(12000 / (35 - 15)).toBe(600);
+    expect(35 * 800 - (12000 + 15 * 800)).toBe(4000);
+  });
+
+  it("geometry and motion problems", () => {
+    const w = (-3 + Math.sqrt(9 + 280)) / 2;
+    expect(w).toBe(7);
+    expect(w * (w + 3)).toBe(70);
+    expect(2 * (w + w + 3)).toBe(34);
+    const [b, c] = [(12 + 8) / 2, (12 - 8) / 2];
+    expect([b, c]).toEqual([10, 2]);
+    expect((b + c) * 2).toBe(24);
+    expect((b - c) * 3).toBe(24);
+  });
+
+  it("statistics, calculus, and modeling problems", () => {
+    expect(82 + 88 + 79 + 91).toBe(340);
+    expect((340 + 90) / 5).toBe(86);
+    // related rates: dA/dt = 2πr dr/dt, checked against a finite difference
+    expect((40 * Math.PI).toFixed(2)).toBe("125.66");
+    const area = (r: number) => Math.PI * r * r;
+    expect((area(10.02) - area(10)) / 0.01 / Math.PI).toBeCloseTo(40.04, 10);
+    // exponential growth
+    const pop = (t: number) => 50000 * 1.03 ** t;
+    expect(Math.round(pop(10))).toBe(67196);
+    expect((1.03 ** 10).toFixed(4)).toBe("1.3439");
+    expect((Math.log(1.5) / Math.log(1.03)).toFixed(2)).toBe("13.72");
+    expect(Math.round(pop(13))).toBe(73427);
+    expect(Math.round(pop(14))).toBe(75629);
+    expect(pop(13) < 75000 && pop(14) > 75000).toBe(true);
+  });
+
+  it("work-with-drain and probability challenge", () => {
+    expect(near(1 / (1 / 4 - 1 / 6), 12)).toBe(true);
+    expect(12 / 4 - 12 / 6).toBe(1);
+    let atLeastOne = 0;
+    for (let a = 1; a <= 6; a++)
+      for (let b = 1; b <= 6; b++)
+        for (let c = 1; c <= 6; c++) for (let d = 1; d <= 6; d++) if ([a, b, c, d].includes(6)) atLeastOne++;
+    expect(atLeastOne).toBe(671);
+    expect(6 ** 4 - 5 ** 4).toBe(671);
+    expect(4 * 125 + 6 * 25 + 4 * 5 + 1).toBe(671);
+    expect((671 / 1296).toFixed(3)).toBe("0.518");
+  });
+});

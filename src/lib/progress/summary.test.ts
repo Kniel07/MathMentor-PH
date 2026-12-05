@@ -12,7 +12,7 @@ describe("summarize", () => {
     expect(s.streak).toBe(0);
     expect(s.lessonsCompleted).toBe(0);
     expect(s.continueLesson).toBeNull();
-    expect(s.recommended.length).toBe(lessons.length);
+    expect(s.recommended.length).toBe(Math.min(3, lessons.length));
     expect(s.activityByDay).toHaveLength(14);
     expect(s.activityByDay.every((d) => d.minutes === 0 && d.answers === 0)).toBe(true);
   });

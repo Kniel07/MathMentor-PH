@@ -64,6 +64,7 @@ export const departments: Department[] = [
         "foundational",
         "Primes, divisibility, and the greatest common factor and least common multiple.",
         ["Prime numbers", "Divisibility", "Greatest common factor", "Least common multiple"],
+        { "greatest-common-factor": ["gcf-and-lcm"] },
       ),
       subject(
         "Sets, Logic, and Reasoning",
@@ -98,6 +99,7 @@ export const departments: Department[] = [
           "Linear inequalities",
           "Systems of linear equations",
         ],
+        { "linear-equations": ["solving-linear-equations-in-one-variable"] },
       ),
       subject(
         "Intermediate Algebra",
@@ -220,6 +222,7 @@ export const departments: Department[] = [
           "Heights and distances",
           "Real-world applications",
         ],
+        { "right-triangle-trigonometry": ["sine-cosine-and-tangent-in-right-triangles"] },
       ),
     ],
   },
@@ -250,6 +253,7 @@ export const departments: Department[] = [
           "Piecewise functions",
           "Graph transformations",
         ],
+        { "composite-functions": ["composition-of-functions"] },
       ),
       subject(
         "Analytic Geometry",
@@ -291,6 +295,7 @@ export const departments: Department[] = [
           "Deciles",
           "Percentiles",
         ],
+        { "mean-median-and-mode": ["mean-median-and-mode"] },
       ),
       subject(
         "Probability",
@@ -306,6 +311,7 @@ export const departments: Department[] = [
           "Probability distributions",
           "Normal distribution",
         ],
+        { "combinations": ["permutations-and-combinations"] },
       ),
       subject(
         "Inferential Statistics",
@@ -354,6 +360,7 @@ export const departments: Department[] = [
           "Optimization",
           "Curve sketching",
         ],
+        { "derivative-rules": ["power-rule-and-basic-derivative-rules"] },
       ),
       subject(
         "Calculus II: Integral Calculus",
@@ -555,6 +562,7 @@ export const departments: Department[] = [
         "college",
         "Writing objectives and structuring mathematics lessons.",
         ["Mathematics lesson planning", "Learning objectives", "Lesson plan structure"],
+        { "learning-objectives": ["writing-measurable-learning-objectives"] },
       ),
       subject(
         "Teaching Strategies and Classroom Practice",

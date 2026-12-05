@@ -47,7 +47,7 @@ export default async function SubjectPage({ params }: PageProps<"/curriculum/[de
             .map((l) => getLesson(department.slug, subject.slug, l))
             .filter((l) => l !== undefined);
           return (
-            <li key={m.slug}>
+            <li key={m.slug} id={m.slug} className="scroll-mt-20">
               <Card className="p-4">
                 <div className="flex items-start gap-3">
                   <span className="grid size-7 shrink-0 place-items-center rounded-full bg-muted text-xs font-semibold text-muted-foreground">

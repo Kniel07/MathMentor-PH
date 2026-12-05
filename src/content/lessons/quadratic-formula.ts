@@ -153,7 +153,16 @@ export const quadraticFormulaLesson: Lesson = {
     },
   ],
   visual: {
-    kind: "parabola-roots",
+    kind: "plot",
+    alt: "Graph of y equals 2 x squared minus 7 x plus 3, an upward parabola crossing the x-axis at x equals one half and x equals 3, with its vertex at (1.75, negative 3.125).",
+    x: [-1, 4.5],
+    y: [-4, 8],
+    curves: [{ expr: "2*x^2 - 7*x + 3", label: "y = 2x² − 7x + 3" }],
+    points: [
+      { x: 0.5, y: 0, label: "x = ½" },
+      { x: 3, y: 0, label: "x = 3" },
+      { x: 1.75, y: -3.125, label: "vertex (1.75, −3.125)" },
+    ],
     caption:
       "The graph of $y = 2x^2 - 7x + 3$ crosses the $x$-axis at $x = \\tfrac{1}{2}$ and $x = 3$ — exactly the roots found in Example 1.",
   },

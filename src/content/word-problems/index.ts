@@ -247,4 +247,308 @@ export const wordProblems: WordProblem[] = [
     realWorldMeaning:
       "The optimal side along the river is twice each perpendicular side. The same reasoning applies to any design problem with a fixed budget of material.",
   },
+  {
+    slug: "two-numbers-sum-41",
+    title: "Two numbers with a given sum",
+    category: "number",
+    difficulty: "beginner",
+    reviewStatus: "in_review",
+    statement: "One number is 5 more than twice another number. Their sum is 41. Find the two numbers.",
+    given: ["The larger number is 5 more than twice the smaller.", "The sum of the numbers is 41."],
+    unknown: "The two numbers.",
+    variables: [
+      { symbol: "x", meaning: "the smaller number" },
+      { symbol: "2x + 5", meaning: "the larger number" },
+    ],
+    translation: "\"5 more than twice a number\" is $2x + 5$, and \"their sum is 41\" means $x + (2x + 5) = 41$.",
+    equation: "x + (2x + 5) = 41",
+    steps: [
+      { action: "Combine like terms.", latex: "3x + 5 = 41", justification: "$x + 2x = 3x$." },
+      { action: "Subtract 5 from both sides.", latex: "3x = 36", justification: "Addition property of equality." },
+      { action: "Divide both sides by 3.", latex: "x = 12", justification: "Multiplication property of equality." },
+      { action: "Find the larger number.", latex: "2(12) + 5 = 29", justification: "Substitute into $2x + 5$." },
+    ],
+    finalAnswer: "The numbers are 12 and 29.",
+    verification: "$12 + 29 = 41$ ✓ and $2(12) + 5 = 29$ ✓.",
+    realWorldMeaning: "Translating phrases like \"5 more than twice\" into expressions is the core skill behind every word problem.",
+  },
+  {
+    slug: "two-digit-number-reversed",
+    title: "Reversing the digits of a number",
+    category: "number",
+    difficulty: "advanced",
+    reviewStatus: "in_review",
+    statement:
+      "The sum of the digits of a two-digit number is 11. When the digits are reversed, the new number is 27 more than the original. Find the original number.",
+    given: ["The digits add up to 11.", "Reversed number = original number + 27."],
+    unknown: "The original two-digit number.",
+    variables: [
+      { symbol: "t", meaning: "the tens digit of the original number" },
+      { symbol: "u", meaning: "the units digit of the original number" },
+    ],
+    translation:
+      "A two-digit number with tens digit $t$ and units digit $u$ has value $10t + u$; reversed, it is $10u + t$.",
+    equation: "t + u = 11, \\qquad (10u + t) - (10t + u) = 27",
+    steps: [
+      { action: "Simplify the second equation.", latex: "9u - 9t = 27 \;\\Rightarrow\; u - t = 3", justification: "Combine like terms, then divide by 9." },
+      { action: "Add the two equations.", latex: "(t + u) + (u - t) = 11 + 3 \;\\Rightarrow\; 2u = 14", justification: "Elimination: $t$ cancels." },
+      { action: "Solve for both digits.", latex: "u = 7, \\quad t = 11 - 7 = 4", justification: "Substitute into $t + u = 11$." },
+      { action: "Write the number.", latex: "10t + u = 10(4) + 7 = 47", justification: "Place value." },
+    ],
+    finalAnswer: "The original number is 47.",
+    verification: "$4 + 7 = 11$ ✓. Reversed: $74 - 47 = 27$ ✓.",
+    realWorldMeaning:
+      "A digit is not the same as its value: the 4 in 47 is worth 40. Place value turns a puzzle into a system of linear equations.",
+  },
+  {
+    slug: "uniform-price-after-discount",
+    title: "Original price after a discount",
+    category: "percentage",
+    difficulty: "beginner",
+    reviewStatus: "in_review",
+    statement: "After a 15% discount, a school uniform costs ₱1,275. What was its original price?",
+    given: ["Discount rate: 15%.", "Sale price: ₱1,275."],
+    unknown: "The original price.",
+    variables: [{ symbol: "x", meaning: "original price (pesos)" }],
+    translation: "After a 15% discount the customer pays $100\\% - 15\\% = 85\\%$ of the original price.",
+    equation: "0.85x = 1275",
+    steps: [
+      { action: "Divide both sides by 0.85.", latex: "x = \\frac{1275}{0.85}", justification: "Multiplication property of equality." },
+      { action: "Compute.", latex: "x = 1500", justification: "" },
+    ],
+    finalAnswer: "The original price was ₱1,500.",
+    verification: "15% of ₱1,500 is ₱225, and $1500 - 225 = 1275$ ✓.",
+    realWorldMeaning:
+      "Adding 15% back to the sale price (₱1,466.25) gives the wrong answer, because the 15% was taken from the original price, not the sale price.",
+  },
+  {
+    slug: "sari-sari-store-profit",
+    title: "Profit on a case of soft drinks",
+    category: "profit-loss",
+    difficulty: "intermediate",
+    reviewStatus: "in_review",
+    statement:
+      "A sari-sari store owner buys a case of 24 bottled drinks for ₱360 and sells each bottle for ₱20. If she sells the whole case, what is her profit, and what is the profit as a percentage of cost? How many bottles must she sell to recover her cost?",
+    given: ["Cost of one case (24 bottles): ₱360.", "Selling price: ₱20 per bottle."],
+    unknown: "Total profit, percent profit on cost, and the number of bottles needed to break even.",
+    variables: [
+      { symbol: "R", meaning: "revenue from the whole case (pesos)" },
+      { symbol: "n", meaning: "bottles sold to recover the cost" },
+    ],
+    translation: "Profit = revenue − cost; percent profit on cost = profit ÷ cost × 100%; break even when $20n = 360$.",
+    equation: "\\text{Profit} = 24(20) - 360",
+    steps: [
+      { action: "Compute revenue.", latex: "R = 24 \\times 20 = 480", justification: "Price × quantity." },
+      { action: "Compute profit.", latex: "480 - 360 = 120", justification: "Profit = revenue − cost." },
+      { action: "Percent profit on cost.", latex: "\\frac{120}{360} \\times 100\\% = 33\\tfrac{1}{3}\\%", justification: "Compare profit with the amount invested." },
+      { action: "Break-even quantity.", latex: "20n = 360 \;\\Rightarrow\; n = 18", justification: "Revenue equals cost." },
+    ],
+    finalAnswer: "Profit is ₱120 (about 33.3% of cost). She recovers her cost after selling 18 bottles.",
+    verification: "$18 \\times 20 = 360$ ✓, and the remaining 6 bottles earn $6 \\times 20 = 120$, which matches the profit ✓.",
+    realWorldMeaning:
+      "Every bottle after the 18th is pure profit. If 7 or more bottles break or go unsold, the case loses money.",
+  },
+  {
+    slug: "bakery-break-even",
+    title: "Break-even point for a bakery",
+    category: "business",
+    difficulty: "intermediate",
+    reviewStatus: "in_review",
+    statement:
+      "A small bakery has fixed monthly costs (rent, electricity, salaries) of ₱12,000. Each loaf costs ₱15 to make and sells for ₱35. How many loaves must it sell per month to break even? What is the profit if it sells 800 loaves?",
+    given: ["Fixed costs: ₱12,000 per month.", "Variable cost: ₱15 per loaf.", "Selling price: ₱35 per loaf."],
+    unknown: "The break-even quantity, and the profit at 800 loaves.",
+    variables: [
+      { symbol: "x", meaning: "loaves sold per month" },
+      { symbol: "C(x)", meaning: "total cost (pesos)" },
+      { symbol: "R(x)", meaning: "revenue (pesos)" },
+    ],
+    translation: "Total cost $C(x) = 12000 + 15x$; revenue $R(x) = 35x$. Break even when $R(x) = C(x)$.",
+    equation: "35x = 12000 + 15x",
+    steps: [
+      { action: "Subtract $15x$ from both sides.", latex: "20x = 12000", justification: "Each loaf contributes ₱20 toward fixed costs." },
+      { action: "Divide by 20.", latex: "x = 600", justification: "" },
+      { action: "Profit at 800 loaves.", latex: "P(800) = 35(800) - [12000 + 15(800)] = 28000 - 24000 = 4000", justification: "Profit = revenue − total cost." },
+    ],
+    finalAnswer: "The bakery breaks even at 600 loaves per month. At 800 loaves the profit is ₱4,000.",
+    verification: "At 600 loaves: revenue $35 \\times 600 = 21000$ and cost $12000 + 9000 = 21000$ ✓. Also $P(800) = 20(800 - 600) = 4000$ ✓.",
+    realWorldMeaning:
+      "The ₱20 margin per loaf (the contribution margin) first pays off fixed costs; only sales beyond 600 loaves earn profit.",
+  },
+  {
+    slug: "garden-length-and-width",
+    title: "Dimensions of a rectangular garden",
+    category: "geometry",
+    difficulty: "intermediate",
+    reviewStatus: "in_review",
+    statement:
+      "A rectangular school garden is 3 m longer than it is wide, and its area is 70 m². Find its dimensions and the length of fence needed to enclose it.",
+    given: ["Length = width + 3 m.", "Area = 70 m²."],
+    unknown: "The length, the width, and the perimeter.",
+    variables: [
+      { symbol: "w", meaning: "width (m)" },
+      { symbol: "w + 3", meaning: "length (m)" },
+    ],
+    translation: "Area of a rectangle = length × width, so $w(w + 3) = 70$, with $w > 0$.",
+    equation: "w(w + 3) = 70",
+    steps: [
+      { action: "Write in standard form.", latex: "w^2 + 3w - 70 = 0", justification: "Expand and subtract 70." },
+      { action: "Factor.", latex: "(w + 10)(w - 7) = 0", justification: "$10 \\times (-7) = -70$ and $10 + (-7) = 3$." },
+      { action: "Solve and reject the negative root.", latex: "w = 7 \\quad (w = -10 \\text{ is rejected})", justification: "A length cannot be negative." },
+      { action: "Find the length and perimeter.", latex: "\\ell = 10, \\quad P = 2(10 + 7) = 34", justification: "Perimeter of a rectangle." },
+    ],
+    finalAnswer: "The garden is 7 m wide and 10 m long; 34 m of fence is needed.",
+    verification: "$7 \\times 10 = 70$ m² ✓ and $10 - 7 = 3$ ✓.",
+    realWorldMeaning:
+      "The equation has two solutions but only one makes sense physically — always check answers against the context.",
+  },
+  {
+    slug: "boat-upstream-downstream",
+    title: "A boat going upstream and downstream",
+    category: "motion",
+    difficulty: "intermediate",
+    reviewStatus: "in_review",
+    statement:
+      "A motorized bangka travels 24 km downstream in 2 hours and makes the return trip upstream in 3 hours. Find the speed of the boat in still water and the speed of the current.",
+    given: ["Downstream: 24 km in 2 h.", "Upstream: 24 km in 3 h."],
+    unknown: "The boat's speed in still water and the speed of the current.",
+    variables: [
+      { symbol: "b", meaning: "speed of the boat in still water (km/h)" },
+      { symbol: "c", meaning: "speed of the current (km/h)" },
+    ],
+    translation: "Downstream the current helps: speed $b + c$. Upstream it opposes: speed $b - c$. Speed = distance ÷ time.",
+    equation: "b + c = \\frac{24}{2} = 12, \\qquad b - c = \\frac{24}{3} = 8",
+    steps: [
+      { action: "Add the equations.", latex: "2b = 20 \;\\Rightarrow\; b = 10", justification: "Elimination: $c$ cancels." },
+      { action: "Substitute to find $c$.", latex: "10 + c = 12 \;\\Rightarrow\; c = 2", justification: "" },
+    ],
+    finalAnswer: "The boat moves at 10 km/h in still water, and the current flows at 2 km/h.",
+    verification: "Downstream: $(10 + 2) \\times 2 = 24$ km ✓. Upstream: $(10 - 2) \\times 3 = 24$ km ✓.",
+    realWorldMeaning:
+      "Boatmen plan longer travel times against the current; the same model applies to airplanes flying with or against the wind.",
+  },
+  {
+    slug: "fifth-quiz-target-mean",
+    title: "Score needed to reach a target average",
+    category: "statistics",
+    difficulty: "intermediate",
+    reviewStatus: "in_review",
+    statement:
+      "A student scored 82, 88, 79, and 91 on four quizzes. What score is needed on the fifth quiz for a mean of 86?",
+    given: ["Four scores: 82, 88, 79, 91.", "Target mean of five scores: 86."],
+    unknown: "The fifth quiz score.",
+    variables: [{ symbol: "x", meaning: "score on the fifth quiz" }],
+    translation: "The mean of five scores is their sum divided by 5.",
+    equation: "\\frac{82 + 88 + 79 + 91 + x}{5} = 86",
+    steps: [
+      { action: "Multiply both sides by 5.", latex: "340 + x = 430", justification: "$82 + 88 + 79 + 91 = 340$ and $5 \\times 86 = 430$." },
+      { action: "Subtract 340.", latex: "x = 90", justification: "" },
+    ],
+    finalAnswer: "A score of 90 is needed.",
+    verification: "$\\frac{82 + 88 + 79 + 91 + 90}{5} = \\frac{430}{5} = 86$ ✓.",
+    realWorldMeaning:
+      "The target total (430) is what matters: the student is 4 points short of an 86 average and must score 4 above 86 to make it up.",
+  },
+  {
+    slug: "oil-spill-related-rates",
+    title: "How fast is an oil spill spreading?",
+    category: "calculus",
+    difficulty: "advanced",
+    reviewStatus: "in_review",
+    statement:
+      "Oil spreads from a leaking ship in a circular slick whose radius increases at 2 m per minute. How fast is the area of the slick increasing when the radius is 10 m?",
+    given: ["The slick is a circle.", "$\\frac{dr}{dt} = 2$ m/min.", "At the instant of interest, $r = 10$ m."],
+    unknown: "$\\frac{dA}{dt}$ when $r = 10$ m.",
+    variables: [
+      { symbol: "r", meaning: "radius of the slick (m), a function of time" },
+      { symbol: "A", meaning: "area of the slick (m²)" },
+      { symbol: "t", meaning: "time (min)" },
+    ],
+    translation: "Relate area and radius with $A = \\pi r^2$, then differentiate both sides with respect to time.",
+    equation: "A = \\pi r^2",
+    steps: [
+      { action: "Differentiate with respect to $t$.", latex: "\\frac{dA}{dt} = 2\\pi r \\frac{dr}{dt}", justification: "Chain rule: $r$ depends on $t$." },
+      { action: "Substitute $r = 10$ and $\\frac{dr}{dt} = 2$.", latex: "\\frac{dA}{dt} = 2\\pi(10)(2) = 40\\pi", justification: "Substitute only after differentiating." },
+      { action: "Approximate.", latex: "40\\pi \\approx 125.66", justification: "" },
+    ],
+    finalAnswer: "The area is increasing at $40\\pi \\approx 125.7$ m² per minute.",
+    verification:
+      "Over a short interval: at $r = 10$, $A = 100\\pi$; 0.01 min later $r = 10.02$ and $A = 100.4004\\pi$, so $\\frac{\\Delta A}{\\Delta t} \\approx \\frac{0.4004\\pi}{0.01} = 40.04\\pi$ ✓.",
+    realWorldMeaning:
+      "Even with the radius growing at a constant rate, the area grows faster and faster — responders must act early.",
+  },
+  {
+    slug: "town-population-growth",
+    title: "Modeling a town's population growth",
+    category: "modeling",
+    difficulty: "advanced",
+    reviewStatus: "in_review",
+    statement:
+      "A town has 50,000 residents, and its population is growing by 3% per year. Assuming this rate stays constant, estimate the population after 10 years, and find when the population first exceeds 75,000.",
+    given: ["Initial population: 50,000.", "Growth rate: 3% per year, assumed constant."],
+    unknown: "The population after 10 years, and the year it first exceeds 75,000.",
+    variables: [
+      { symbol: "t", meaning: "years from now" },
+      { symbol: "P(t)", meaning: "population after $t$ years" },
+    ],
+    translation: "Growing by 3% means multiplying by 1.03 each year, so $P(t) = 50000(1.03)^t$.",
+    equation: "P(t) = 50000(1.03)^t",
+    steps: [
+      { action: "Evaluate at $t = 10$.", latex: "P(10) = 50000(1.03)^{10} \\approx 50000(1.3439) \\approx 67196", justification: "Substitute into the model." },
+      { action: "Set up the threshold equation.", latex: "50000(1.03)^t = 75000 \;\\Rightarrow\; (1.03)^t = 1.5", justification: "Divide both sides by 50,000." },
+      { action: "Solve with logarithms.", latex: "t = \\frac{\\ln 1.5}{\\ln 1.03} \\approx 13.72", justification: "Take $\\ln$ of both sides and use $\\ln a^t = t \\ln a$." },
+    ],
+    finalAnswer:
+      "About 67,196 residents after 10 years. The population first exceeds 75,000 during the 14th year (it is still below 75,000 after 13 years).",
+    verification: "$50000(1.03)^{13} \\approx 73\\,427 < 75\\,000$ and $50000(1.03)^{14} \\approx 75\\,629 > 75\\,000$ ✓.",
+    realWorldMeaning:
+      "The model is only as good as its assumption. Real growth rates change with migration, birth rates, and the economy, so long-range predictions should be revisited with new census data.",
+  },
+  {
+    slug: "filling-tank-with-open-drain",
+    title: "Filling a tank with the drain open",
+    category: "work",
+    difficulty: "advanced",
+    reviewStatus: "in_review",
+    statement:
+      "A pipe can fill a water tank in 4 hours. The drain can empty the full tank in 6 hours. If the tank starts empty and both the pipe and the drain are open, how long will it take to fill the tank?",
+    given: ["The pipe fills the tank in 4 h.", "The drain empties it in 6 h.", "Both work at the same time from an empty tank."],
+    unknown: "The time to fill the tank.",
+    variables: [{ symbol: "t", meaning: "time to fill the tank with both open (hours)" }],
+    translation:
+      "The pipe adds $\\frac{1}{4}$ of the tank per hour; the drain removes $\\frac{1}{6}$ per hour. Their net rate times $t$ must equal one full tank.",
+    equation: "\\left(\\frac{1}{4} - \\frac{1}{6}\\right)t = 1",
+    steps: [
+      { action: "Compute the net rate.", latex: "\\frac{1}{4} - \\frac{1}{6} = \\frac{3}{12} - \\frac{2}{12} = \\frac{1}{12}", justification: "The drain works against the pipe, so its rate is subtracted." },
+      { action: "Solve for $t$.", latex: "\\frac{t}{12} = 1 \;\\Rightarrow\; t = 12", justification: "Multiply both sides by 12." },
+    ],
+    finalAnswer: "The tank fills in 12 hours.",
+    verification: "In 12 hours the pipe adds $12 \\div 4 = 3$ tanks and the drain removes $12 \\div 6 = 2$ tanks: net $3 - 2 = 1$ tank ✓.",
+    realWorldMeaning: "A leak that seems small can triple the filling time — here from 4 hours to 12.",
+  },
+  {
+    slug: "at-least-one-six-in-four-rolls",
+    title: "At least one six in four rolls",
+    category: "probability",
+    difficulty: "challenge",
+    reviewStatus: "in_review",
+    statement:
+      "A fair die is rolled four times. What is the probability of getting at least one six? Is this more or less likely than not?",
+    given: ["A fair six-sided die.", "Four independent rolls."],
+    unknown: "$P(\\text{at least one six})$",
+    variables: [{ symbol: "A", meaning: "the event of at least one six in four rolls" }],
+    translation:
+      "\"At least one\" covers many cases (one, two, three, or four sixes). Its complement, \"no sixes at all,\" is a single case and easier to compute.",
+    equation: "P(A) = 1 - P(\\text{no six in four rolls})",
+    steps: [
+      { action: "Probability of no six on one roll.", latex: "\\frac{5}{6}", justification: "Five of the six faces are not six." },
+      { action: "No six on all four rolls.", latex: "\\left(\\frac{5}{6}\\right)^4 = \\frac{625}{1296}", justification: "Independent events: multiply the probabilities." },
+      { action: "Use the complement.", latex: "P(A) = 1 - \\frac{625}{1296} = \\frac{671}{1296} \\approx 0.518", justification: "$P(A) = 1 - P(A^c)$." },
+    ],
+    finalAnswer: "$P(\\text{at least one six}) = \\tfrac{671}{1296} \\approx 0.518$ — slightly more likely than not.",
+    verification:
+      "Counting directly over $6^4 = 1296$ outcomes: exactly $k$ sixes occur in $\\binom{4}{k}5^{4-k}$ ways, giving $500 + 150 + 20 + 1 = 671$ outcomes with at least one six ✓.",
+    realWorldMeaning:
+      "A common error is to add $\\frac{1}{6}$ four times to get $\\frac{4}{6}$; that double-counts outcomes with several sixes. For \"at least one\" questions, the complement is usually the fastest route.",
+  },
 ];

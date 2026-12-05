@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { LessonQuiz } from "@/components/curriculum/lesson-quiz";
 import { BookmarkButton, MarkCompleteButton } from "@/components/curriculum/lesson-actions";
 import { LessonTracker } from "@/components/curriculum/lesson-tracker";
-import { ParabolaRootsVisual } from "@/components/curriculum/parabola-visual";
+import { LessonVisualView } from "@/components/curriculum/lesson-visual";
 import { QuestionCard } from "@/components/curriculum/question-card";
 import { SolutionSteps, VerificationNote } from "@/components/curriculum/worked-example";
 import { MathText } from "@/components/math/math-text";
@@ -191,7 +191,7 @@ export default async function LessonPage({ params }: Params) {
           {lesson.visual && (
             <Section id="visual" title="Visual illustration">
               <Card className="p-5">
-                {lesson.visual.kind === "parabola-roots" && <ParabolaRootsVisual />}
+                <LessonVisualView visual={lesson.visual} />
                 <MathText inline text={lesson.visual.caption} className="mt-3 block text-sm text-muted-foreground" />
               </Card>
             </Section>

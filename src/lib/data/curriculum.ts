@@ -1,6 +1,7 @@
 import { departments } from "@/content/departments";
 import { frameworks } from "@/content/frameworks";
 import { lessons } from "@/content/lessons";
+import { buildSearchIndex, type SearchEntry } from "@/lib/search/curriculum-search";
 import type { Department, EducationStage, Lesson, Subject } from "@/types/curriculum";
 
 /**
@@ -79,4 +80,9 @@ export function countLessonsInSubject(departmentSlug: string, subjectSlug: strin
 
 export function countLessonsInDepartment(departmentSlug: string): number {
   return lessons.filter((l) => l.departmentSlug === departmentSlug).length;
+}
+
+/** Search index over subjects, topics, and authored lessons (filtered client-side). */
+export function getSearchIndex(): SearchEntry[] {
+  return buildSearchIndex(departments, lessons);
 }

@@ -111,6 +111,34 @@ export interface PracticeQuestion {
   explanation: string;
 }
 
+/**
+ * Visuals are declared as data (no code), so they can be stored in the
+ * database later. Curves are expressions in x, evaluated safely by
+ * `compileExpression`.
+ */
+export type LessonVisual =
+  | {
+      kind: "plot";
+      caption: string;
+      /** Text alternative describing what the graph shows. */
+      alt: string;
+      x: [number, number];
+      y: [number, number];
+      curves: { expr: string; label?: string; dashed?: boolean }[];
+      /** Highlighted points; `labelPlacement` defaults to "above". */
+      points?: { x: number; y: number; label?: string; labelPlacement?: "above" | "below" }[];
+    }
+  | {
+      kind: "right-triangle";
+      caption: string;
+      alt: string;
+      /** Labels for the side opposite θ, the side adjacent to θ, and the hypotenuse. */
+      opposite: string;
+      adjacent: string;
+      hypotenuse: string;
+      angle: string;
+    };
+
 /** The 12-section lesson model required by the product specification. */
 export interface Lesson {
   slug: string;
@@ -130,7 +158,7 @@ export interface Lesson {
   definitions: Definition[];
   formulas: Formula[];
   examples: WorkedExample[];
-  visual?: { caption: string; kind: "parabola-roots" };
+  visual?: LessonVisual;
   commonMistakes: CommonMistake[];
   applications: string[];
   practice: PracticeQuestion[];
