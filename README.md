@@ -31,8 +31,8 @@ and choose *Add to Home Screen*.
 | Settings: name, language preference, theme, configurable mastery thresholds, export/import/reset | ✅ |
 | Mathematics Lab: graph up to 3 functions (sliders, trace, table, zoom); secant→tangent derivative explorer; Riemann sums explorer; binomial & normal probability explorer; triangle explorer (draggable vertices, centers, Euler line); lessons deep-link into it (offline) | ✅ |
 | Practice exams: timed or untimed, shuffled questions and choices, answer review, history, feeds mastery | ✅ (graded on device) |
-| Teacher Toolkit: objective builder (ABCD + Bloom's checks), lesson-plan builder (4A's / 5E / DLL A–J, pre-fill from lessons, review gate, print/export), printable multi-version quizzes with keys, rubric builder with weighted scoring | ✅ (device-local) |
-| AI Tutor; Toolkit activity planner & demonstration prep | 🗓 Planned pages describing scope & phase |
+| Teacher Toolkit: objective builder (ABCD + Bloom's checks), lesson-plan builder (4A's / 5E / DLL A–J, pre-fill from lessons, review gate, print/export), printable multi-version quizzes with keys, rubric builder with weighted scoring, classroom activity planner, demonstration checklist + rehearsal timer | ✅ (device-local) |
+| AI Tutor | 🗓 Planned page describing scope & phase (needs the backend) |
 
 See [`docs/CHECKLIST.md`](docs/CHECKLIST.md) for the full development checklist.
 

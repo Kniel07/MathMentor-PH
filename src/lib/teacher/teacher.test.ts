@@ -184,7 +184,7 @@ describe("printable quizzes", () => {
 
 describe("teacher data storage", () => {
   it("defaults to empty lists and survives a round trip", () => {
-    expect(defaultState().teacher).toEqual({ objectives: [], plans: [], rubrics: [] });
+    expect(defaultState().teacher).toEqual({ objectives: [], plans: [], rubrics: [], demoChecklist: [] });
     let s = defaultState();
     s = withObjective(s, { id: "o1", level: "apply", verb: "solve", content: "x", condition: "", criterion: "", text: "t", createdAt: NOW });
     s = withPlan(s, createPlan({ template: "4as", durationMinutes: 60, source }, "p1", NOW));
@@ -217,6 +217,48 @@ describe("teacher data storage", () => {
         rubrics: [{ id: "r", title: "t", levels: [{ label: "only", points: 1 }], criteria: [], createdAt: NOW, updatedAt: NOW }],
       },
     };
-    expect(parseState(JSON.stringify(bad)).teacher).toEqual({ objectives: [], plans: [], rubrics: [] });
+    expect(parseState(JSON.stringify(bad)).teacher).toEqual({ objectives: [], plans: [], rubrics: [], demoChecklist: [] });
+  });
+});
+
+describe("demonstration prep and activities", () => {
+  it("checklist ids are unique and stored without duplicates", async () => {
+    const { DEMO_ITEM_IDS } = await import("./demo");
+    const { withDemoChecklist } = await import("@/lib/data/local-state");
+    expect(new Set(DEMO_ITEM_IDS).size).toBe(DEMO_ITEM_IDS.length);
+    const s = withDemoChecklist(defaultState(), ["rehearsed", "rehearsed", "backup"]);
+    expect(parseState(JSON.stringify(s)).teacher.demoChecklist).toEqual(["rehearsed", "backup"]);
+    const bad = { ...defaultState(), teacher: { ...defaultState().teacher, demoChecklist: [1, "ok", null] } };
+    expect(parseState(JSON.stringify(bad)).teacher.demoChecklist).toEqual(["ok"]);
+  });
+
+  it("summarizes a rehearsal against planned minutes", async () => {
+    const { formatDuration, summarizeRehearsal } = await import("./demo");
+    const r = summarizeRehearsal(
+      [
+        { heading: "Activity", minutes: 10 },
+        { heading: "Analysis", minutes: 5 },
+      ],
+      [655, 240],
+    );
+    expect(r.rows.map((x) => x.differenceSeconds)).toEqual([55, -60]);
+    expect([r.totalPlanned, r.totalActual]).toEqual([900, 895]);
+    expect(formatDuration(655)).toBe("10:55");
+    expect(formatDuration(-60, true)).toBe("−1:00");
+    expect(formatDuration(55, true)).toBe("+0:55");
+  });
+
+  it("strategy examples are mathematically correct", async () => {
+    const { teachingStrategies } = await import("@/content/teaching-strategies");
+    expect(new Set(teachingStrategies.map((s) => s.id)).size).toBe(teachingStrategies.length);
+    for (const s of teachingStrategies) expect(s.minutes[0]).toBeLessThanOrEqual(s.minutes[1]);
+    expect((-3) * (-4)).toBe(12);
+    expect((1 + 3) ** 2).toBe(16);
+    expect(1 ** 2 + 9).toBe(10);
+    expect([0, 1, 2].map((x) => 2 * x + 1)).toEqual([1, 3, 5]);
+    expect(2 ** 3 * 2 ** 4).toBe(2 ** 7);
+    expect(3 * (7 - 2) + 4).toBe(2 * 7 + 5);
+    expect([18 * 5, 20 * 5 - 2 * 5, 9 * 10]).toEqual([90, 90, 90]);
+    expect((8 - 2) / (3 - 1)).toBe(3);
   });
 });

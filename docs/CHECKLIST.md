@@ -60,7 +60,7 @@ Legend: ✅ done · 🟡 partial · ⬜ not started
 - ⬜ Backend: Supabase schema + RLS, auth, sync local data on first sign-in
 - ⬜ AI Tutor (server-side, rate-limited)
 - ✅ Teacher Toolkit (offline, no AI): objective builder, lesson-plan builder with review gate, quiz generator, rubric builder; print styles
-- ⬜ Teacher Toolkit: classroom activity planner, demonstration preparation
+- ✅ Teacher Toolkit: classroom activity planner (9 strategies, add to plan), demonstration checklist and rehearsal timer
 - 🟡 QA: unit + content + math verification tests; responsive check of all pages; no console errors
 - 🟡 Deployment: Vercel-ready, no secrets required
 

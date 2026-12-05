@@ -52,7 +52,7 @@ export function defaultState(): LocalState {
     notebook: [],
     bookmarks: [],
     examAttempts: [],
-    teacher: { objectives: [], plans: [], rubrics: [] },
+    teacher: { objectives: [], plans: [], rubrics: [], demoChecklist: [] },
   };
 }
 
@@ -276,6 +276,9 @@ function parseTeacher(v: unknown): TeacherData {
     objectives: list(t.objectives, isObjective, MAX_OBJECTIVES),
     plans: list(t.plans, isPlan, MAX_PLANS),
     rubrics: list(t.rubrics, isRubric, MAX_RUBRICS),
+    demoChecklist: Array.isArray(t.demoChecklist)
+      ? [...new Set(t.demoChecklist.filter((x): x is string => isStr(x, 100)))].slice(0, 100)
+      : [],
   };
 }
 
@@ -306,4 +309,8 @@ export function withRubric(s: LocalState, r: Rubric): LocalState {
 
 export function withoutRubric(s: LocalState, id: string): LocalState {
   return { ...s, teacher: { ...s.teacher, rubrics: s.teacher.rubrics.filter((x) => x.id !== id) } };
+}
+
+export function withDemoChecklist(s: LocalState, ids: string[]): LocalState {
+  return { ...s, teacher: { ...s.teacher, demoChecklist: [...new Set(ids)].slice(0, 100) } };
 }

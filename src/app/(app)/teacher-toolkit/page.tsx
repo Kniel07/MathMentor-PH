@@ -1,8 +1,7 @@
-import { CalendarClock, ClipboardList, FileText, ListChecks, ShieldCheck, Table2 } from "lucide-react";
+import { ClipboardList, FileText, ListChecks, Presentation, ShieldCheck, Shapes, Table2 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/layout/page-header";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata: Metadata = { title: "Teacher Toolkit" };
@@ -32,12 +31,20 @@ const TOOLS = [
     name: "Rubric builder",
     detail: "Analytic rubrics for problem solving or teaching demonstrations, with weighted scoring and a print view.",
   },
+  {
+    href: "/teacher-toolkit/activities",
+    icon: Shapes,
+    name: "Classroom activity planner",
+    detail: "Think-Pair-Share, error analysis, gallery walks, and more — each with steps and a math example — added straight into a plan.",
+  },
+  {
+    href: "/teacher-toolkit/demo-prep",
+    icon: Presentation,
+    name: "Demonstration preparation",
+    detail: "A before/during/after checklist and a rehearsal timer that compares each part of your plan with its planned minutes.",
+  },
 ];
 
-const PLANNED = [
-  { name: "Classroom activity planner", detail: "Group tasks, games, and manipulatives by topic." },
-  { name: "Demonstration preparation", detail: "Checklists and rehearsal guides for teaching demonstrations." },
-];
 
 export default function TeacherToolkitPage() {
   return (
@@ -70,7 +77,7 @@ export default function TeacherToolkitPage() {
           <div className="space-y-1">
             <p className="font-medium">How these tools handle content</p>
             <p className="text-muted-foreground">
-              Nothing here is AI-generated. Templates and preset rubrics are written by MathMentor, and quiz items come from lessons whose
+              Nothing here is AI-generated. Templates, preset rubrics, checklists, and activity examples are written by MathMentor, and quiz items come from lessons whose
               mathematics is checked by automated tests but which are still pending expert review. Lesson plans stay drafts until you mark
               them reviewed, and any later edit returns them to draft.
             </p>
@@ -81,32 +88,13 @@ export default function TeacherToolkitPage() {
         </CardContent>
       </Card>
 
-      <section className="mt-10">
-        <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold">
-          Coming next
-          <Badge variant="outline">
-            <CalendarClock aria-hidden /> Planned
-          </Badge>
-        </h2>
-        <p className="mb-4 text-sm text-muted-foreground">These tools are designed but not built yet.</p>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {PLANNED.map((c) => (
-            <Card key={c.name}>
-              <CardHeader>
-                <CardTitle className="text-sm">{c.name}</CardTitle>
-              </CardHeader>
-              <CardContent className="text-sm text-muted-foreground">{c.detail}</CardContent>
-            </Card>
-          ))}
-        </div>
-        <p className="mt-4 text-sm text-muted-foreground">
-          The professional content behind these tools is mapped in{" "}
-          <Link href="/curriculum/teaching-laboratory" className="text-primary hover:underline">
-            Department J: Mathematics Teaching Laboratory
-          </Link>
-          .
-        </p>
-      </section>
+      <p className="mt-6 text-sm text-muted-foreground">
+        The professional content behind these tools is mapped in{" "}
+        <Link href="/curriculum/teaching-laboratory" className="text-primary hover:underline">
+          Department J: Mathematics Teaching Laboratory
+        </Link>
+        .
+      </p>
     </div>
   );
 }

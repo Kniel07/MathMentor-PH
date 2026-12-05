@@ -76,4 +76,6 @@ export interface TeacherData {
   objectives: SavedObjective[];
   plans: LessonPlan[];
   rubrics: Rubric[];
+  /** Ids of checked items in the demonstration-preparation checklist. */
+  demoChecklist: string[];
 }
