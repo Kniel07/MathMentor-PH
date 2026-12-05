@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { InstallBanner } from "@/components/pwa/install-banner";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -72,6 +73,8 @@ export function DashboardView({ challenges }: { challenges: DailyChallenge[] }) 
           </p>
         )}
       </div>
+
+      <InstallBanner />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard

@@ -11,6 +11,8 @@ Legend: ✅ done · 🟡 partial · ⬜ not started
 - ✅ Repository layer (`src/lib/data`) isolating data sources
 - ✅ Local learner store with defensive parsing, cross-tab sync, export / import / reset
 - ✅ Settings: name, language preference, theme, mastery thresholds (validated)
+- ✅ Installable PWA: manifest, icons (incl. maskable + Apple touch), service worker precaching every page for
+  offline use, persistent-storage request, iOS/Android install guidance, safe-area support, no iOS input zoom
 - ✅ Architecture, sitemap, ERD, folder structure, API costs, content model, roadmap, MVP (docs/ARCHITECTURE.md)
 - ⬜ Authentication — deferred to Backend phase (product owner decision)
 - ⬜ Database — designed; implementation deferred to Backend phase
@@ -50,7 +52,8 @@ Legend: ✅ done · 🟡 partial · ⬜ not started
 
 ## Known limitations of this phase
 
-- Progress is per browser/device until the backend phase.
+- Progress is per browser/device until the backend phase. On iPhone, deleting the home-screen app deletes its data.
+- The offline page list is generated at build time; pages added later are cached after the next update.
 - Answer keys ship with static content; server-side grading arrives with the Examination Center.
 - With Cache Components, unknown URLs render the 404 page with `noindex` but an HTTP 200 status (streaming).
 - Notebook entries show raw text; formatted math preview is planned.

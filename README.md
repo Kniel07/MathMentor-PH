@@ -9,11 +9,18 @@ mathematics, with word-problem mastery and a teaching laboratory.
 > (Supabase, AI tutor, examinations) is designed in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and plugs
 > in behind the existing repository layer.
 
+## Use it on a phone
+
+MathMentor PH installs on iPhone and Android as a home-screen app that works offline (no app store needed).
+See **[docs/INSTALL_ON_PHONE.md](docs/INSTALL_ON_PHONE.md)**: deploy free on Vercel, open the link on the phone,
+and choose *Add to Home Screen*.
+
 ## What works today
 
 | Area | Status |
 | --- | --- |
 | App shell, responsive sidebar + mobile bottom bar, dark mode | ✅ |
+| Installable phone app (PWA): home-screen icon, full-screen, offline, install guide in-app | ✅ |
 | Curriculum map: 10 departments, 40 subjects, 264 topics, stage-tagged (JHS / SHS / College) | ✅ |
 | Lesson reader (12-section model, KaTeX math, worked examples with justifications) | ✅ 2 lessons |
 | Practice exercises + lesson quizzes with instant feedback | ✅ |

@@ -3,6 +3,7 @@
 import { Download, RotateCcw, Upload } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useRef, useState, type FormEvent } from "react";
+import { InstallCard } from "@/components/pwa/install-card";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Label, Select } from "@/components/ui/input";
@@ -88,6 +89,9 @@ function SettingsForms() {
 
   return (
     <div className="grid gap-4 lg:grid-cols-2">
+      <div className="lg:col-span-2">
+        <InstallCard />
+      </div>
       <Card>
         <CardHeader>
           <CardTitle>Profile</CardTitle>

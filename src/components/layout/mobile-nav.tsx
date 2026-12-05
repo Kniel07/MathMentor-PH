@@ -20,8 +20,10 @@ export function MobileNav() {
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-background/90 px-4 backdrop-blur lg:hidden">
-        <Logo />
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b bg-background/90 pt-[env(safe-area-inset-top)] pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] backdrop-blur lg:hidden">
+        <div className="flex h-14 items-center">
+          <Logo />
+        </div>
         <div className="flex items-center gap-1">
           <ThemeToggle />
           <Dialog.Root open={open} onOpenChange={setOpen}>
@@ -32,7 +34,7 @@ export function MobileNav() {
             </Dialog.Trigger>
             <Dialog.Portal>
               <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40" />
-              <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-72 max-w-[85vw] flex-col bg-sidebar p-3 shadow-xl">
+              <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-72 max-w-[85vw] flex-col bg-sidebar p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-xl">
                 <div className="mb-2 flex items-center justify-between px-2">
                   <Dialog.Title className="font-semibold">Menu</Dialog.Title>
                   <Dialog.Close asChild>
@@ -53,7 +55,7 @@ export function MobileNav() {
 
       <nav
         aria-label="Quick navigation"
-        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] backdrop-blur lg:hidden"
       >
         {tabs.map(({ href, label, icon: Icon }) => {
           const active = isActive(pathname, href);
