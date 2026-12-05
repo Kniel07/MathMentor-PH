@@ -55,7 +55,8 @@ Legend: ✅ done · 🟡 partial · ⬜ not started
 - ✅ Lessons link into a pre-configured Lab tool (shareable `/lab?tool=…` URLs)
 - ✅ Lab: probability explorer (binomial bars with event highlighting, table view, normal approximation with
   continuity correction; normal curve areas, z-scores, empirical-rule presets)
-- ⬜ Lab: geometric constructions
+- ✅ Lab: triangle explorer (drag or type vertices; medians, perpendicular bisectors, angle bisectors, altitudes;
+  G, O, I, H; circumcircle, incircle; Euler line; measurements and classification)
 - ⬜ Backend: Supabase schema + RLS, auth, sync local data on first sign-in
 - ⬜ AI Tutor (server-side, rate-limited)
 - ✅ Teacher Toolkit (offline, no AI): objective builder, lesson-plan builder with review gate, quiz generator, rubric builder; print styles

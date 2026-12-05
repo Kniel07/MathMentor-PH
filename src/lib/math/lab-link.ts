@@ -8,12 +8,13 @@ import { MAX_SUBINTERVALS, SUM_METHODS, type SumMethod } from "@/lib/math/calcul
  * and expressions are still validated by the evaluator when used.
  */
 
-export type LabTool = "graph" | "derivative" | "integral" | "probability";
+export type LabTool = "graph" | "derivative" | "integral" | "probability" | "geometry";
 export const LAB_TOOLS: { id: LabTool; label: string }[] = [
   { id: "graph", label: "Graph functions" },
   { id: "derivative", label: "Derivatives" },
   { id: "integral", label: "Integrals" },
   { id: "probability", label: "Probability" },
+  { id: "geometry", label: "Geometry" },
 ];
 
 export interface LabLinkState {

@@ -8,6 +8,7 @@ import { DerivativeExplorer } from "./derivative-explorer";
 import { FunctionGrapher } from "./function-grapher";
 import { IntegralExplorer } from "./integral-explorer";
 import { ProbabilityExplorer } from "./probability-explorer";
+import { TriangleExplorer } from "./triangle-explorer";
 
 /**
  * Tabbed Lab tools. The URL (`?tool=…&f=…`) selects the tool and seeds its
@@ -51,7 +52,7 @@ function LabToolsInner({ link }: { link: LabLinkState }) {
 
   return (
     <div>
-      <div role="tablist" aria-label="Lab tools" className="mb-4 grid grid-cols-2 gap-1 rounded-xl border bg-card p-1 sm:flex">
+      <div role="tablist" aria-label="Lab tools" className="mb-4 grid grid-cols-3 gap-1 rounded-xl border bg-card p-1 sm:flex">
         {LAB_TOOLS.map((t, idx) => (
           <button
             key={t.id}
@@ -88,6 +89,7 @@ function LabToolsInner({ link }: { link: LabLinkState }) {
           {t.id === "integral" && (
             <IntegralExplorer initialExpr={i?.f} initialA={i?.a} initialB={i?.b} initialN={i?.n} initialMethod={i?.method} />
           )}
+          {t.id === "geometry" && <TriangleExplorer />}
           {t.id === "probability" && (
             <ProbabilityExplorer
               initialDist={pr?.dist}
