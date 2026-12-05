@@ -1,0 +1,600 @@
+import type { CurriculumModule, Department, EducationStage, Subject } from "@/types/curriculum";
+import { slugify } from "@/lib/utils";
+
+/**
+ * MathMentor PH curriculum map (Departments A–J).
+ *
+ * Stage tags classify where a subject is primarily studied. They are NOT
+ * claims of DepEd or CHED competency codes; verified competency references
+ * are attached per lesson (see `StandardReference`).
+ *
+ * Lesson availability is declared via `lessonSlugs` on a module; lessons
+ * themselves live in `src/content/lessons/`.
+ */
+
+function modules(titles: string[], lessons: Record<string, string[]> = {}): CurriculumModule[] {
+  return titles.map((title) => {
+    const slug = slugify(title);
+    return { slug, title, lessonSlugs: lessons[slug] };
+  });
+}
+
+function subject(
+  name: string,
+  stage: EducationStage,
+  description: string,
+  topics: string[],
+  lessons?: Record<string, string[]>,
+): Subject {
+  return { slug: slugify(name), name, stage, description, modules: modules(topics, lessons) };
+}
+
+export const departments: Department[] = [
+  {
+    code: "A",
+    slug: "foundations",
+    name: "Mathematical Foundations",
+    icon: "hash",
+    description:
+      "Number systems, number theory basics, sets, and the logic of mathematical reasoning that every later subject relies on.",
+    subjects: [
+      subject(
+        "Numbers and Operations",
+        "foundational",
+        "The real number system and the operations, properties, and notations used throughout mathematics.",
+        [
+          "Whole numbers",
+          "Integers",
+          "Rational and irrational numbers",
+          "Real number system",
+          "Fractions and decimals",
+          "Percentages",
+          "Ratios and proportions",
+          "Rates",
+          "Order of operations",
+          "Exponents",
+          "Radicals",
+          "Scientific notation",
+          "Absolute value",
+          "Number properties",
+        ],
+      ),
+      subject(
+        "Elementary Number Theory",
+        "foundational",
+        "Primes, divisibility, and the greatest common factor and least common multiple.",
+        ["Prime numbers", "Divisibility", "Greatest common factor", "Least common multiple"],
+      ),
+      subject(
+        "Sets, Logic, and Reasoning",
+        "foundational",
+        "Sets and Venn diagrams, introductory logic, and inductive and deductive reasoning.",
+        ["Sets and subsets", "Venn diagrams", "Mathematical logic", "Mathematical reasoning"],
+      ),
+    ],
+  },
+  {
+    code: "B",
+    slug: "algebra",
+    name: "Algebra",
+    icon: "variable",
+    description:
+      "From variables and expressions to equations, functions, sequences, and proof by induction.",
+    subjects: [
+      subject(
+        "Elementary Algebra",
+        "junior_high",
+        "Expressions, polynomials, factoring, and linear equations and inequalities.",
+        [
+          "Variables and constants",
+          "Algebraic expressions",
+          "Translating verbal expressions",
+          "Simplifying expressions",
+          "Laws of exponents",
+          "Polynomial operations",
+          "Factoring",
+          "Special products",
+          "Linear equations",
+          "Linear inequalities",
+          "Systems of linear equations",
+        ],
+      ),
+      subject(
+        "Intermediate Algebra",
+        "junior_high",
+        "Rational and radical expressions, quadratic equations, and variation.",
+        [
+          "Rational expressions",
+          "Radical expressions",
+          "Quadratic equations",
+          "Completing the square",
+          "Quadratic formula",
+          "Polynomial equations",
+          "Rational equations",
+          "Absolute value equations",
+          "Direct variation",
+          "Inverse variation",
+          "Joint variation",
+        ],
+        { "quadratic-formula": ["solving-quadratics-with-the-quadratic-formula"] },
+      ),
+      subject(
+        "Advanced Algebra",
+        "senior_high",
+        "Sequences and series, induction, functions, and exponential and logarithmic functions.",
+        [
+          "Sequences and series",
+          "Arithmetic sequences",
+          "Geometric sequences",
+          "Mathematical induction",
+          "Functions and relations",
+          "Domain and range",
+          "Inverse functions",
+          "Exponential functions",
+          "Logarithmic functions",
+          "Advanced algebra topics",
+        ],
+      ),
+    ],
+  },
+  {
+    code: "C",
+    slug: "geometry",
+    name: "Geometry",
+    icon: "triangle",
+    description:
+      "Plane and solid geometry, coordinate methods, transformations, and rigorous geometric proof.",
+    subjects: [
+      subject(
+        "Plane Geometry",
+        "junior_high",
+        "Points, lines, angles, triangles, polygons, and circles.",
+        [
+          "Points, lines, and planes",
+          "Angles",
+          "Parallel and perpendicular lines",
+          "Triangles",
+          "Triangle congruence",
+          "Triangle similarity",
+          "Pythagorean theorem",
+          "Quadrilaterals",
+          "Polygons",
+          "Circles",
+          "Chords, arcs, and tangents",
+          "Perimeter and area",
+        ],
+        { "pythagorean-theorem": ["the-pythagorean-theorem"] },
+      ),
+      subject(
+        "Solid Geometry",
+        "junior_high",
+        "Surface area and volume of prisms, pyramids, cylinders, cones, and spheres.",
+        ["Surface area", "Volume", "Prisms and pyramids", "Cylinders, cones, and spheres"],
+      ),
+      subject(
+        "Coordinate Geometry and Transformations",
+        "junior_high",
+        "Distance and midpoint formulas, the equation of a circle, and geometric transformations.",
+        [
+          "Coordinate geometry",
+          "Distance formula",
+          "Midpoint formula",
+          "Equation of a circle",
+          "Geometric transformations",
+        ],
+      ),
+      subject(
+        "Euclidean and Modern Geometry",
+        "college",
+        "Axiomatic Euclidean geometry, formal proof, and selected topics in modern geometry.",
+        ["Geometric proofs", "Euclidean geometry", "Modern geometry"],
+      ),
+    ],
+  },
+  {
+    code: "D",
+    slug: "trigonometry",
+    name: "Trigonometry",
+    icon: "radian",
+    description:
+      "Angles, trigonometric functions, identities, equations, graphs, and solving triangles.",
+    subjects: [
+      subject(
+        "Plane Trigonometry",
+        "senior_high",
+        "Right-triangle and circular trigonometry with real-world applications.",
+        [
+          "Angle measurement",
+          "Degrees and radians",
+          "Right triangle trigonometry",
+          "Sine, cosine, and tangent",
+          "Reciprocal trigonometric functions",
+          "Special angles",
+          "Unit circle",
+          "Trigonometric identities",
+          "Trigonometric equations",
+          "Trigonometric graphs",
+          "Inverse trigonometric functions",
+          "Law of Sines",
+          "Law of Cosines",
+          "Heights and distances",
+          "Real-world applications",
+        ],
+      ),
+    ],
+  },
+  {
+    code: "E",
+    slug: "functions-analytic-geometry",
+    name: "Functions and Analytic Geometry",
+    icon: "chart-spline",
+    description:
+      "Families of functions and their graphs, transformations, and the conic sections.",
+    subjects: [
+      subject(
+        "Functions and Their Graphs",
+        "senior_high",
+        "Function notation, composition, inverses, and the major function families.",
+        [
+          "Relations and functions",
+          "Function notation",
+          "Domain and range",
+          "Composite functions",
+          "Inverse functions",
+          "Linear functions",
+          "Quadratic functions",
+          "Polynomial functions",
+          "Rational functions",
+          "Exponential functions",
+          "Logarithmic functions",
+          "Piecewise functions",
+          "Graph transformations",
+        ],
+      ),
+      subject(
+        "Analytic Geometry",
+        "senior_high",
+        "The Cartesian plane, lines and circles, and the conic sections.",
+        [
+          "Cartesian coordinates",
+          "Lines and circles",
+          "Parabolas",
+          "Ellipses",
+          "Hyperbolas",
+          "Conic sections",
+        ],
+      ),
+    ],
+  },
+  {
+    code: "F",
+    slug: "statistics-probability",
+    name: "Statistics and Probability",
+    icon: "chart-bar",
+    description:
+      "Describing data, counting and probability, distributions, and statistical inference for research.",
+    subjects: [
+      subject(
+        "Descriptive Statistics",
+        "senior_high",
+        "Collecting, organizing, and summarizing data.",
+        [
+          "Data collection",
+          "Classification of data",
+          "Frequency distributions",
+          "Tables and graphs",
+          "Mean, median, and mode",
+          "Range",
+          "Variance",
+          "Standard deviation",
+          "Quartiles",
+          "Deciles",
+          "Percentiles",
+        ],
+      ),
+      subject(
+        "Probability",
+        "senior_high",
+        "Counting techniques, probability rules, and probability distributions.",
+        [
+          "Counting principles",
+          "Permutations",
+          "Combinations",
+          "Probability rules",
+          "Conditional probability",
+          "Independent and dependent events",
+          "Probability distributions",
+          "Normal distribution",
+        ],
+      ),
+      subject(
+        "Inferential Statistics",
+        "college",
+        "Sampling, correlation and regression, and hypothesis testing for research.",
+        [
+          "Sampling techniques",
+          "Correlation",
+          "Regression",
+          "Statistical inference",
+          "Hypothesis testing",
+          "Research data interpretation",
+        ],
+      ),
+    ],
+  },
+  {
+    code: "G",
+    slug: "calculus",
+    name: "Calculus",
+    icon: "sigma",
+    description: "Differential, integral, and multivariable calculus.",
+    subjects: [
+      subject(
+        "Calculus I: Differential Calculus",
+        "college",
+        "Limits, continuity, derivatives, and their applications.",
+        [
+          "Limits",
+          "Limit laws",
+          "One-sided limits",
+          "Limits at infinity",
+          "Continuity",
+          "Derivatives",
+          "Derivative rules",
+          "Product rule",
+          "Quotient rule",
+          "Chain rule",
+          "Implicit differentiation",
+          "Higher-order derivatives",
+          "Related rates",
+          "Tangent and normal lines",
+          "Increasing and decreasing functions",
+          "Critical points",
+          "Maximum and minimum values",
+          "Optimization",
+          "Curve sketching",
+        ],
+      ),
+      subject(
+        "Calculus II: Integral Calculus",
+        "college",
+        "Antiderivatives, integration techniques, applications, and infinite series.",
+        [
+          "Antiderivatives",
+          "Indefinite integrals",
+          "Definite integrals",
+          "Fundamental Theorem of Calculus",
+          "Substitution",
+          "Integration by parts",
+          "Partial fractions",
+          "Trigonometric integrals",
+          "Area under curves",
+          "Area between curves",
+          "Volumes of solids",
+          "Applications of integration",
+          "Improper integrals",
+          "Sequences",
+          "Infinite series",
+        ],
+      ),
+      subject(
+        "Calculus III: Multivariable Calculus",
+        "college",
+        "Vectors, partial derivatives, multiple integrals, and vector calculus.",
+        [
+          "Vectors in two and three dimensions",
+          "Vector operations",
+          "Three-dimensional coordinates",
+          "Partial derivatives",
+          "Multiple integrals",
+          "Double integrals",
+          "Triple integrals",
+          "Gradient",
+          "Directional derivatives",
+          "Vector fields",
+          "Line integrals",
+          "Surface integrals",
+          "Divergence",
+          "Curl",
+        ],
+      ),
+    ],
+  },
+  {
+    code: "H",
+    slug: "advanced-college-mathematics",
+    name: "Advanced College Mathematics",
+    icon: "graduation-cap",
+    description: "The upper-level subjects of a BSEd Mathematics program.",
+    subjects: [
+      subject(
+        "Linear Algebra",
+        "college",
+        "Matrices, determinants, vector spaces, and linear transformations.",
+        [
+          "Matrices",
+          "Determinants",
+          "Vector spaces",
+          "Linear transformations",
+          "Eigenvalues and eigenvectors",
+        ],
+      ),
+      subject(
+        "Abstract Algebra",
+        "college",
+        "Algebraic structures: groups, rings, and fields.",
+        ["Binary operations", "Groups", "Subgroups", "Rings", "Fields"],
+      ),
+      subject(
+        "Number Theory",
+        "college",
+        "Divisibility, primes, and modular arithmetic.",
+        ["Divisibility", "Prime numbers", "Modular arithmetic", "Congruences"],
+      ),
+      subject(
+        "Discrete Mathematics",
+        "college",
+        "Logic, sets, relations, graph theory, and combinatorics.",
+        ["Logic", "Sets", "Relations", "Functions", "Graph theory", "Combinatorics"],
+      ),
+      subject(
+        "Mathematical Logic",
+        "college",
+        "Propositional and predicate logic and methods of proof.",
+        ["Propositions", "Truth tables", "Predicates", "Quantifiers", "Mathematical proofs"],
+      ),
+      subject(
+        "Differential Equations",
+        "college",
+        "First-order and higher-order equations and their applications.",
+        ["First-order equations", "Higher-order equations", "Applications"],
+      ),
+      subject(
+        "Numerical Methods",
+        "college",
+        "Approximation, numerical integration, and numerical solutions of equations.",
+        ["Approximation", "Numerical integration", "Numerical solutions"],
+      ),
+      subject(
+        "Mathematics of Investment",
+        "college",
+        "Interest, annuities, loans, and depreciation.",
+        ["Simple interest", "Compound interest", "Annuities", "Loans", "Depreciation"],
+      ),
+      subject(
+        "History of Mathematics",
+        "college",
+        "The development of mathematical ideas across cultures and eras.",
+        [
+          "Ancient mathematics",
+          "Greek mathematics",
+          "Medieval and Islamic mathematics",
+          "Renaissance to modern mathematics",
+        ],
+      ),
+      subject(
+        "Mathematical Modeling",
+        "college",
+        "Formulating, solving, and evaluating mathematical models of real situations.",
+        [
+          "The modeling process",
+          "Discrete models",
+          "Continuous models",
+          "Model evaluation",
+        ],
+      ),
+    ],
+  },
+  {
+    code: "I",
+    slug: "word-problem-mastery",
+    name: "Word Problem Mastery",
+    icon: "book-open-text",
+    description:
+      "Translate situations into mathematics using a consistent 10-part solution structure, from beginner to challenge level.",
+    subjects: [
+      subject(
+        "Algebraic Word Problems",
+        "junior_high",
+        "Age, number, consecutive integer, work, and mixture problems.",
+        [
+          "Age problems",
+          "Number problems",
+          "Consecutive integer problems",
+          "Work problems",
+          "Mixture problems",
+        ],
+      ),
+      subject(
+        "Motion and Rate Problems",
+        "junior_high",
+        "Distance, speed, and time, and motion problems.",
+        ["Distance, speed, and time", "Motion problems"],
+      ),
+      subject(
+        "Business and Financial Problems",
+        "junior_high",
+        "Percentages, profit and loss, business applications, and interest.",
+        [
+          "Percentage problems",
+          "Profit and loss",
+          "Business applications",
+          "Simple and compound interest",
+        ],
+      ),
+      subject(
+        "Applied Geometry and Trigonometry",
+        "senior_high",
+        "Geometry and trigonometry in measurement and design.",
+        ["Geometry applications", "Trigonometry applications"],
+      ),
+      subject(
+        "Applied Probability and Statistics",
+        "senior_high",
+        "Probability and statistics in everyday decisions.",
+        ["Probability applications", "Statistics applications"],
+      ),
+      subject(
+        "Calculus Applications and Modeling",
+        "college",
+        "Rates, optimization, and real-world mathematical modeling.",
+        ["Calculus applications", "Optimization problems", "Real-world mathematical modeling"],
+      ),
+    ],
+  },
+  {
+    code: "J",
+    slug: "teaching-laboratory",
+    name: "Mathematics Teaching Laboratory",
+    icon: "presentation",
+    description:
+      "Professional preparation for future mathematics teachers: planning, strategies, assessment, and reflective practice.",
+    subjects: [
+      subject(
+        "Lesson Planning and Instructional Design",
+        "college",
+        "Writing objectives and structuring mathematics lessons.",
+        ["Mathematics lesson planning", "Learning objectives", "Lesson plan structure"],
+      ),
+      subject(
+        "Teaching Strategies and Classroom Practice",
+        "college",
+        "Strategies, activities, and demonstration teaching.",
+        [
+          "Teaching strategies",
+          "Classroom activities",
+          "Mathematics teaching demonstrations",
+          "Mathematical communication",
+          "Mathematical reasoning",
+        ],
+      ),
+      subject(
+        "Assessment in Mathematics",
+        "college",
+        "Constructing assessments, rubrics, and higher-order questions.",
+        [
+          "Assessment construction",
+          "Rubric creation",
+          "HOTS questions",
+          "Classroom assessment",
+        ],
+      ),
+      subject(
+        "Inclusive Mathematics Instruction",
+        "college",
+        "Misconceptions, differentiation, and supporting struggling learners.",
+        [
+          "Mathematical misconceptions",
+          "Differentiated instruction",
+          "Teaching struggling learners",
+        ],
+      ),
+      subject(
+        "Technology and Reflective Practice",
+        "college",
+        "Educational technology integration and reflective teaching.",
+        ["Educational technology integration", "Reflective teaching"],
+      ),
+    ],
+  },
+];
