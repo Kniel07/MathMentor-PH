@@ -5,10 +5,12 @@ import { compositeFunctionsLesson } from "./composite-functions";
 import { derivativeRulesLesson } from "./derivative-rules";
 import { gcfLcmLesson } from "./gcf-lcm";
 import { learningObjectivesLesson } from "./learning-objectives";
+import { limitsLesson } from "./limits";
 import { linearEquationsLesson } from "./linear-equations";
 import { modularArithmeticLesson } from "./modular-arithmetic";
 import { pythagoreanTheoremLesson } from "./pythagorean-theorem";
 import { quadraticFormulaLesson } from "./quadratic-formula";
+import { riemannSumsLesson } from "./riemann-sums";
 import { rightTriangleTrigLesson } from "./right-triangle-trigonometry";
 
 /**
@@ -24,7 +26,9 @@ export const lessons: Lesson[] = [
   compositeFunctionsLesson,
   centralTendencyLesson,
   combinationsLesson,
+  limitsLesson,
   derivativeRulesLesson,
+  riemannSumsLesson,
   modularArithmeticLesson,
   learningObjectivesLesson,
 ];

@@ -22,14 +22,14 @@ and choose *Add to Home Screen*.
 | App shell, responsive sidebar + mobile bottom bar, dark mode | ✅ |
 | Installable phone app (PWA): home-screen icon, full-screen, offline, install guide in-app | ✅ |
 | Curriculum map: 10 departments, 40 subjects, 264 topics, stage-tagged (JHS / SHS / College), with search | ✅ |
-| Lesson reader (12-section model, KaTeX math, worked examples with justifications, graphs) | ✅ 11 lessons in 9 departments |
+| Lesson reader (12-section model, KaTeX math, worked examples with justifications, graphs) | ✅ 13 lessons in 9 departments |
 | Practice exercises + lesson quizzes with instant feedback | ✅ |
 | Word Problem Mastery: 10-part structured solutions, category and difficulty filters | ✅ 21 problems, all 18 categories, all 4 levels |
 | Dashboard: mastery, streak, study time, continue learning / up next, daily challenge, recommendations | ✅ |
 | Progress: subject/topic mastery from answer evidence, 14-day activity chart | ✅ |
 | Notebook: notes, formulas, solved problems, observations, bookmarks | ✅ (device-local) |
 | Settings: name, language preference, theme, configurable mastery thresholds, export/import/reset | ✅ |
-| Mathematics Lab: graph up to 3 functions, parameter sliders, trace, table of values, zoom/window (offline) | ✅ |
+| Mathematics Lab: graph up to 3 functions (sliders, trace, table, zoom); secant→tangent derivative explorer; Riemann sums explorer; lessons deep-link into it (offline) | ✅ |
 | Practice exams: timed or untimed, shuffled questions and choices, answer review, history, feeds mastery | ✅ (graded on device) |
 | AI Tutor, Teacher Toolkit | 🗓 Planned pages describing scope & phase |
 

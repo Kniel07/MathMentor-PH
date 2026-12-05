@@ -1,3 +1,4 @@
+import { labHref } from "@/lib/math/lab-link";
 import type { Lesson } from "@/types/curriculum";
 
 export const derivativeRulesLesson: Lesson = {
@@ -105,6 +106,11 @@ export const derivativeRulesLesson: Lesson = {
     ],
     points: [{ x: 1, y: -1, label: "(1, −1)", labelPlacement: "below" }],
     caption: "The tangent line from Example 3 touches $y = x^3 - 2x$ at $(1, -1)$ with slope $y'(1) = 1$.",
+  },
+  labLink: {
+    href: labHref({ tool: "derivative", f: "x^3 - 2x", a: 1 }),
+    label: "Open the derivative explorer",
+    description: "See the secant through $(1, -1)$ turn into the tangent $y = x - 2$ as h shrinks, and draw the graph of $y'$.",
   },
   commonMistakes: [
     { mistake: "Writing $\\frac{d}{dx}(7) = 1$ or $\\frac{d}{dx}(7) = 7$.", correction: "The derivative of any constant is $0$." },

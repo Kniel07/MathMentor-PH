@@ -33,7 +33,11 @@ function FunctionPlot({ v }: { v: Extract<LessonVisual, { kind: "plot" }> }) {
         </PlotClip>
         {v.points?.map((p) => (
           <g key={`${p.x},${p.y}`}>
-            <circle cx={sx(p.x)} cy={sy(p.y)} r={5} fill="var(--accent)" stroke="var(--card)" strokeWidth={2} />
+            {p.hollow ? (
+              <circle cx={sx(p.x)} cy={sy(p.y)} r={5} fill="var(--card)" stroke={CURVE_COLORS[0]} strokeWidth={2.5} />
+            ) : (
+              <circle cx={sx(p.x)} cy={sy(p.y)} r={5} fill="var(--accent)" stroke="var(--card)" strokeWidth={2} />
+            )}
             {p.label && (
               <text
                 x={sx(p.x) + (sx(p.x) > W * 0.7 ? -8 : 8)}

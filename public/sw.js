@@ -13,7 +13,7 @@
  * offline use; old caches are removed on activate. Learner data lives in
  * localStorage and is never touched here.
  */
-const VERSION = "v3";
+const VERSION = "v4";
 const PAGES = `mathmentor-pages-${VERSION}`;
 const ASSETS = `mathmentor-assets-${VERSION}`;
 

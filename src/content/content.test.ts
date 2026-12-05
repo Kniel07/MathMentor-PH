@@ -474,6 +474,83 @@ describe("mathematical verification — modular arithmetic", () => {
   });
 });
 
+describe("mathematical verification — calculus pack", () => {
+  const near = (a: number, b: number, eps = 1e-9) => Math.abs(a - b) < eps;
+  const sideValues = (f: (x: number) => number, c: number) => [1e-3, 1e-5].flatMap((h) => [f(c - h), f(c + h)]);
+
+  it("limits lesson", () => {
+    expect(1 + 3).toBe(4);
+    expect((0.999 ** 2 + 3 * 0.999).toFixed(6)).toBe("3.995001");
+    expect((1.001 ** 2 + 3 * 1.001).toFixed(6)).toBe("4.005001");
+    const q = (x: number) => (x * x - 4) / (x - 2);
+    expect([1.9, 1.99, 2.01, 2.1].map((x) => q(x).toFixed(2))).toEqual(["3.90", "3.99", "4.01", "4.10"]);
+    expect(Number.isNaN(q(2))).toBe(true);
+    const r = (x: number) => (Math.sqrt(x + 1) - 2) / (x - 3);
+    expect(r(3.001).toFixed(5)).toBe("0.24998");
+    for (const v of sideValues(r, 3)) expect(v).toBeCloseTo(0.25, 3);
+    expect((Math.sin(0.1) / 0.1).toFixed(6)).toBe("0.998334");
+    expect((Math.sin(0.01) / 0.01).toFixed(6)).toBe("0.999983");
+    const sgn = (x: number) => Math.abs(x) / x;
+    expect([sgn(0.001), sgn(-0.001)]).toEqual([1, -1]);
+    // degrees version of the special limit is pi/180
+    expect(Math.sin((0.001 * Math.PI) / 180) / 0.001).toBeCloseTo(Math.PI / 180, 9);
+    // practice and quiz
+    expect(2 * 5 + 1).toBe(11);
+    for (const v of sideValues((x) => (x * x - 16) / (x - 4), 4)) expect(v).toBeCloseTo(8, 2);
+    for (const v of sideValues((x) => (x ** 3 - 1) / (x - 1), 1)) expect(v).toBeCloseTo(3, 2);
+    for (const v of sideValues((x) => (Math.sqrt(x) - 3) / (x - 9), 9)) expect(v).toBeCloseTo(1 / 6, 4);
+    for (const v of sideValues((x) => (3 * x * x + x) / x, 0)) expect(v).toBeCloseTo(1, 2);
+    for (const v of sideValues((x) => x + 1, 2)) expect(v).toBeCloseTo(3, 2);
+  });
+
+  it("riemann sums lesson", () => {
+    const sq = (x: number) => x * x;
+    const sum = (xs: number[], dx: number) => xs.reduce((t, x) => t + sq(x) * dx, 0);
+    expect(sum([0, 0.5, 1, 1.5], 0.5)).toBe(1.75);
+    expect(sum([0.5, 1, 1.5, 2], 0.5)).toBe(3.75);
+    expect(sum([0.25, 0.75, 1.25, 1.75], 0.5)).toBe(2.625);
+    expect(1.75 < 8 / 3 && 8 / 3 < 3.75).toBe(true);
+    expect(Math.abs(2.625 - 8 / 3)).toBeLessThan(Math.abs(1.75 - 8 / 3));
+    const R = (n: number) => ((n + 1) * (2 * n + 1)) / (6 * n * n);
+    for (const n of [1, 7, 30]) {
+      let direct = 0;
+      for (let i = 1; i <= n; i++) direct += (i / n) ** 2 / n;
+      expect(direct).toBeCloseTo(R(n), 12);
+      let squares = 0;
+      for (let i = 1; i <= n; i++) squares += i * i;
+      expect(squares).toBe((n * (n + 1) * (2 * n + 1)) / 6);
+    }
+    expect(R(10)).toBeCloseTo(0.385, 12);
+    expect(R(100)).toBeCloseTo(0.33835, 12);
+    expect(R(1e6)).toBeCloseTo(1 / 3, 5);
+    expect(-0.5 + 2).toBe(1.5);
+    expect(near(((2 * 2) / 2 - (1 * 1) / 2), 1.5)).toBe(true); // ∫ x dx = x²/2 from -1 to 2
+    // practice and quiz
+    expect((5 - 1) / 8).toBe(0.5);
+    expect(0 + 1 + 2 + 3).toBe(6);
+    expect(2 * 3).toBe(6);
+    expect(0.5 * 4 * 4).toBe(8);
+    expect(sum([0.5, 1.5], 1)).toBe(2.5);
+    expect(2 ** 4 / 4 - (-2) ** 4 / 4).toBe(0); // ∫ x³ = x⁴/4
+    expect(3 * 2 - 2 ** 2 / 2).toBe(4); // ∫ (3 - x) = 3x - x²/2
+  });
+
+  it("every lesson lab link parses and its expression compiles", async () => {
+    const { parseLabLink } = await import("@/lib/math/lab-link");
+    const { compileExpression } = await import("@/lib/math/expression");
+    const linked = lessons.filter((l) => l.labLink);
+    expect(linked.length).toBeGreaterThanOrEqual(3);
+    for (const l of linked) {
+      const url = new URL(l.labLink!.href, "https://example.test");
+      expect(url.pathname).toBe("/lab");
+      const state = parseLabLink(url.searchParams);
+      expect(state.tool).not.toBe("graph");
+      expect(state.f).toBeDefined();
+      expect(() => compileExpression(state.f!)).not.toThrow();
+    }
+  });
+});
+
 describe("lesson visuals", () => {
   it("every plot expression compiles and every labelled point lies on a curve", async () => {
     const { compileExpression } = await import("@/lib/math/expression");
@@ -484,8 +561,17 @@ describe("lesson visuals", () => {
       expect(v.x[0]).toBeLessThan(v.x[1]);
       expect(v.y[0]).toBeLessThan(v.y[1]);
       for (const pt of v.points ?? []) {
-        const onCurve = fns.some((fn) => Math.abs(fn(pt.x) - pt.y) < 1e-9);
-        expect(onCurve, `${lesson.slug}: point (${pt.x}, ${pt.y})`).toBe(true);
+        if (pt.hollow) {
+          // A hole: the curve approaches the point from both sides but does not pass through it.
+          const approaches = fns.some(
+            (fn) => Math.abs(fn(pt.x - 1e-6) - pt.y) < 1e-6 && Math.abs(fn(pt.x + 1e-6) - pt.y) < 1e-6,
+          );
+          const absent = fns.every((fn) => !(Math.abs(fn(pt.x) - pt.y) < 1e-12));
+          expect(approaches && absent, `${lesson.slug}: hollow point (${pt.x}, ${pt.y})`).toBe(true);
+        } else {
+          const onCurve = fns.some((fn) => Math.abs(fn(pt.x) - pt.y) < 1e-9);
+          expect(onCurve, `${lesson.slug}: point (${pt.x}, ${pt.y})`).toBe(true);
+        }
         expect(pt.x >= v.x[0] && pt.x <= v.x[1] && pt.y >= v.y[0] && pt.y <= v.y[1]).toBe(true);
       }
     }

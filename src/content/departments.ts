@@ -360,7 +360,7 @@ export const departments: Department[] = [
           "Optimization",
           "Curve sketching",
         ],
-        { "derivative-rules": ["power-rule-and-basic-derivative-rules"] },
+        { limits: ["introduction-to-limits"], "derivative-rules": ["power-rule-and-basic-derivative-rules"] },
       ),
       subject(
         "Calculus II: Integral Calculus",
@@ -383,6 +383,7 @@ export const departments: Department[] = [
           "Sequences",
           "Infinite series",
         ],
+        { "definite-integrals": ["riemann-sums-and-the-definite-integral"] },
       ),
       subject(
         "Calculus III: Multivariable Calculus",

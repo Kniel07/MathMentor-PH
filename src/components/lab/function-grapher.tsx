@@ -57,8 +57,8 @@ function parse(expr: string): Parsed {
  * any parameters they use, zoom and window presets, a trace readout
  * (pointer or keyboard), and a table of values as the accessible view.
  */
-export function FunctionGrapher() {
-  const [rows, setRows] = useState<FunctionRow[]>([{ id: 1, expr: "a(x - h)^2 + k" }]);
+export function FunctionGrapher({ initialExpr }: { initialExpr?: string }) {
+  const [rows, setRows] = useState<FunctionRow[]>([{ id: 1, expr: initialExpr ?? "a(x - h)^2 + k" }]);
   const nextId = useRef(2);
   const [params, setParams] = useState<Record<LabParameter, number>>({ ...DEFAULT_PARAMETER_VALUES });
   const [view, setView] = useState<ViewWindow>(DEFAULT_VIEW);

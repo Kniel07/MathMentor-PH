@@ -125,8 +125,12 @@ export type LessonVisual =
       x: [number, number];
       y: [number, number];
       curves: { expr: string; label?: string; dashed?: boolean }[];
-      /** Highlighted points; `labelPlacement` defaults to "above". */
-      points?: { x: number; y: number; label?: string; labelPlacement?: "above" | "below" }[];
+      /**
+       * Highlighted points; `labelPlacement` defaults to "above". `hollow`
+       * draws an open circle for a point that is NOT on the graph (a hole),
+       * e.g. where a limit exists but the function is undefined.
+       */
+      points?: { x: number; y: number; label?: string; labelPlacement?: "above" | "below"; hollow?: boolean }[];
     }
   | {
       kind: "right-triangle";
@@ -159,6 +163,8 @@ export interface Lesson {
   formulas: Formula[];
   examples: WorkedExample[];
   visual?: LessonVisual;
+  /** Optional link that opens this lesson's example in the Mathematics Lab. */
+  labLink?: { href: string; label: string; description: string };
   commonMistakes: CommonMistake[];
   applications: string[];
   practice: PracticeQuestion[];

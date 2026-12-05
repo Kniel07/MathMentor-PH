@@ -24,9 +24,9 @@ Legend: ✅ done · 🟡 partial · ⬜ not started
 - ✅ Framework references without invented competency codes
 - ✅ Curriculum search (subjects, topics, lessons; works offline)
 - ✅ Lesson graphs from data (function plots, right-triangle diagrams), checked by tests
-- 🟡 Lesson content: 11 of 264 topics — GCF & LCM, linear equations, quadratic formula, Pythagorean theorem,
+- 🟡 Lesson content: 13 of 264 topics — GCF & LCM, linear equations, quadratic formula, Pythagorean theorem,
   right-triangle trigonometry, composition of functions, mean/median/mode, permutations & combinations,
-  derivative rules, modular arithmetic, writing learning objectives (Word Problem Mastery uses problems instead of lessons)
+  introduction to limits, derivative rules, Riemann sums & the definite integral, modular arithmetic, writing learning objectives (Word Problem Mastery uses problems instead of lessons)
 - ⬜ Filipino translations
 - ⬜ Verified DepEd/CHED competency codes per lesson
 
@@ -50,7 +50,10 @@ Legend: ✅ done · 🟡 partial · ⬜ not started
 
 - ✅ Mathematics Lab: function grapher (safe evaluator with parameters and implicit multiplication,
   sliders, trace, table of values, zoom and window presets); graph colours validated for colour-vision deficiency
-- ⬜ Lab: limits/derivatives, Riemann sums, geometric constructions (JSXGraph), probability distributions
+- ✅ Lab: derivative explorer (secant → tangent with animated h, numerical f′ graph, convergence table)
+- ✅ Lab: Riemann sums explorer (left/right/midpoint/trapezoid, signed area, Simpson reference, convergence table)
+- ✅ Lessons link into a pre-configured Lab tool (shareable `/lab?tool=…` URLs)
+- ⬜ Lab: geometric constructions, probability distributions
 - ⬜ Backend: Supabase schema + RLS, auth, sync local data on first sign-in
 - ⬜ AI Tutor (server-side, rate-limited)
 - ⬜ Teacher Toolkit (review gate on generated materials)

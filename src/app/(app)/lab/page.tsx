@@ -1,6 +1,7 @@
 import { CalendarClock } from "lucide-react";
 import type { Metadata } from "next";
-import { FunctionGrapher } from "@/components/lab/function-grapher";
+import { Suspense } from "react";
+import { LabTools } from "@/components/lab/lab-tools";
 import { PageHeader } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,8 +9,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 export const metadata: Metadata = { title: "Mathematics Lab" };
 
 const COMING_NEXT = [
-  { name: "Limits & derivatives", detail: "Secant lines approaching a tangent; derivative graphs drawn alongside the function." },
-  { name: "Integrals", detail: "Riemann sums converging to the area under a curve." },
   { name: "Geometric constructions", detail: "Draggable points, lines, circles, and triangle centers." },
   { name: "Probability distributions", detail: "Binomial and normal distributions with adjustable parameters." },
 ];
@@ -19,10 +18,13 @@ export default function LabPage() {
     <div>
       <PageHeader
         title="Mathematics Lab"
-        description="Change a value and immediately see the effect. Graph up to three functions, move the sliders, and read exact values from the trace or the table. Everything runs on your device, so it also works offline."
+        description="Change a value and immediately see the effect: graph functions with sliders, watch secant lines become tangents, and see Riemann sums converge to an integral. Everything runs on your device, so it also works offline."
       />
 
-      <FunctionGrapher />
+      {/* The tools read the URL (?tool=…), so they render on the client inside a Suspense boundary. */}
+      <Suspense fallback={<p className="rounded-xl border p-6 text-sm text-muted-foreground">Loading the Lab…</p>}>
+        <LabTools />
+      </Suspense>
 
       <section className="mt-10">
         <h2 className="mb-1 flex items-center gap-2 text-lg font-semibold">

@@ -1,5 +1,6 @@
-import { AlertTriangle, Clock, Lightbulb, Target } from "lucide-react";
+import { AlertTriangle, ArrowRight, Clock, FlaskConical, Lightbulb, Target } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { LessonQuiz } from "@/components/curriculum/lesson-quiz";
@@ -12,6 +13,7 @@ import { MathText } from "@/components/math/math-text";
 import { Tex } from "@/components/math/tex";
 import { DifficultyBadge, ReviewBadge, StageBadge } from "@/components/shared/badges";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
   getDepartment,
@@ -195,6 +197,23 @@ export default async function LessonPage({ params }: Params) {
                 <MathText inline text={lesson.visual.caption} className="mt-3 block text-sm text-muted-foreground" />
               </Card>
             </Section>
+          )}
+
+          {lesson.labLink && (
+            <Card className="flex flex-col gap-3 border-primary/30 bg-primary-soft/40 p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-3">
+                <FlaskConical className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+                <div>
+                  <p className="font-semibold">Explore it in the Mathematics Lab</p>
+                  <MathText inline text={lesson.labLink.description} className="text-sm text-muted-foreground" />
+                </div>
+              </div>
+              <Button asChild variant="outline" className="shrink-0">
+                <Link href={lesson.labLink.href}>
+                  {lesson.labLink.label} <ArrowRight />
+                </Link>
+              </Button>
+            </Card>
           )}
 
           <Section id="mistakes" title="Common mistakes">
