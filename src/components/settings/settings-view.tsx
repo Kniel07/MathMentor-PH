@@ -76,13 +76,13 @@ function SettingsForms() {
     } catch {
       return setDataNotice({ kind: "error", text: "This file is not a valid MathMentor PH backup." });
     }
-    if (!window.confirm("Importing replaces all progress and notes on this device. Continue?")) return;
+    if (!window.confirm("Importing replaces all progress, notes, and Teacher Toolkit work on this device. Continue?")) return;
     const r = replaceLocalState(text);
     setDataNotice(r.ok ? { kind: "ok", text: "Backup imported." } : { kind: "error", text: r.error });
   }
 
   function reset() {
-    if (!window.confirm("Delete all progress, notes, and bookmarks stored on this device? This cannot be undone.")) return;
+    if (!window.confirm("Delete all progress, notes, bookmarks, and Teacher Toolkit work (objectives, lesson plans, rubrics) stored on this device? This cannot be undone.")) return;
     const r = resetLocalState();
     setDataNotice(r.ok ? { kind: "ok", text: "All local data deleted." } : { kind: "error", text: r.error });
   }
@@ -176,7 +176,7 @@ function SettingsForms() {
         <CardHeader>
           <CardTitle>Your data</CardTitle>
           <CardDescription>
-            Progress, notes, and bookmarks are stored only in this browser. Export a backup to move them to another device.
+            Progress, notes, bookmarks, and Teacher Toolkit work are stored only in this browser. Export a backup to move them to another device.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
