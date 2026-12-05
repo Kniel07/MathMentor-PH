@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { samplePath, tickStep } from "./lesson-visual";
+import { formatTick, samplePath, tickStep } from "@/components/math/plot-frame";
 
 describe("tickStep", () => {
   it.each([
@@ -24,5 +24,13 @@ describe("samplePath", () => {
   it("skips undefined values", () => {
     const d = samplePath((x) => Math.sqrt(x), [-2, 2], [-1, 2], id, id, 8);
     expect(d.startsWith("M0")).toBe(true);
+  });
+});
+
+describe("formatTick", () => {
+  it("removes floating-point noise", () => {
+    expect(formatTick(0.1 + 0.2)).toBe("0.3");
+    expect(formatTick(-2.5)).toBe("-2.5");
+    expect(formatTick(1000)).toBe("1000");
   });
 });

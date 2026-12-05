@@ -23,7 +23,7 @@ export interface AnswerEvidence {
 export interface StudySession {
   startedAt: string; // ISO
   durationSeconds: number;
-  activity: "lesson" | "practice" | "word_problem";
+  activity: "lesson" | "practice" | "word_problem" | "exam";
   label: string;
 }
 
@@ -61,4 +61,18 @@ export interface Bookmark {
   title: string;
   href: string;
   createdAt: string;
+}
+
+/** A finished practice exam (summary only; per-item evidence goes to `evidence`). */
+export interface ExamAttempt {
+  id: string;
+  startedAt: string; // ISO
+  finishedAt: string; // ISO
+  durationSeconds: number;
+  timeLimitMinutes: number | null;
+  timedOut: boolean;
+  scopeLabel: string;
+  total: number;
+  correct: number;
+  questionIds: string[];
 }

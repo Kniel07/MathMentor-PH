@@ -1,31 +1,48 @@
 import type { Metadata } from "next";
-import { PlannedFeature } from "@/components/shared/planned-feature";
+import { ExamCenter, type LessonGroup, type RenderedQuestion } from "@/components/exams/exam-center";
+import { PageHeader } from "@/components/layout/page-header";
+import { MathText } from "@/components/math/math-text";
+import { getDepartments, getLessons, lessonKey } from "@/lib/data/curriculum";
+import { buildQuestionBank } from "@/lib/exam/exam";
 
 export const metadata: Metadata = { title: "Examinations" };
 
 export default function ExamsPage() {
+  const lessons = getLessons();
+  const bank = buildQuestionBank(lessons);
+
+  // Math is rendered with KaTeX here on the server; the client receives markup only.
+  const rendered: Record<string, RenderedQuestion> = Object.fromEntries(
+    bank.map((q) => [
+      q.id,
+      {
+        prompt: <MathText inline text={q.prompt} />,
+        choices: q.choices.map((c, i) => <MathText key={i} inline text={c} />),
+        explanation: <MathText inline text={q.explanation} />,
+      },
+    ]),
+  );
+
+  const groups: LessonGroup[] = getDepartments()
+    .map((d) => ({
+      departmentName: d.name,
+      lessons: lessons
+        .filter((l) => l.departmentSlug === d.slug)
+        .map((l) => ({
+          key: lessonKey(l),
+          title: l.title,
+          questionCount: bank.filter((q) => q.lessonKey === lessonKey(l)).length,
+        })),
+    }))
+    .filter((g) => g.lessons.length > 0);
+
   return (
-    <PlannedFeature
-      title="Examination Center"
-      description="Timed, randomized examinations with detailed explanations and performance analytics."
-      phase="Phase 3"
-      requiresBackend
-      capabilities={[
-        { name: "Question types", detail: "Multiple choice, true or false, identification, fill in the blanks, computation, word problems, and essay-type reasoning." },
-        { name: "Timed & randomized", detail: "Time limits, randomized question order, and difficulty selection." },
-        { name: "Instant grading", detail: "Automatic grading where answers are objective; rubrics for essay items." },
-        { name: "History & analytics", detail: "Every attempt saved, with scores feeding topic mastery." },
-      ]}
-      safeguards={[
-        "Answer keys are graded on the server and never sent to the browser.",
-        "Every question has a verified answer, explanation, difficulty, and topic classification.",
-        "AI-generated questions are labelled and validated before use.",
-      ]}
-    >
-      <p className="mt-6 text-sm text-muted-foreground">
-        Until then, each lesson includes practice exercises and a short quiz whose results already count toward your
-        mastery.
-      </p>
-    </PlannedFeature>
+    <div>
+      <PageHeader
+        title="Practice Examinations"
+        description="Timed or untimed exams drawn from the lesson question bank, with shuffled questions and choices, a full answer review, and results that feed your mastery."
+      />
+      <ExamCenter bank={bank} rendered={rendered} groups={groups} />
+    </div>
   );
 }

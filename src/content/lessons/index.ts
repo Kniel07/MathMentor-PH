@@ -6,6 +6,7 @@ import { derivativeRulesLesson } from "./derivative-rules";
 import { gcfLcmLesson } from "./gcf-lcm";
 import { learningObjectivesLesson } from "./learning-objectives";
 import { linearEquationsLesson } from "./linear-equations";
+import { modularArithmeticLesson } from "./modular-arithmetic";
 import { pythagoreanTheoremLesson } from "./pythagorean-theorem";
 import { quadraticFormulaLesson } from "./quadratic-formula";
 import { rightTriangleTrigLesson } from "./right-triangle-trigonometry";
@@ -24,5 +25,6 @@ export const lessons: Lesson[] = [
   centralTendencyLesson,
   combinationsLesson,
   derivativeRulesLesson,
+  modularArithmeticLesson,
   learningObjectivesLesson,
 ];

@@ -4,6 +4,7 @@ import {
   parseState,
   withAnswer,
   withBookmarkToggled,
+  withExamAttempt,
   withLessonCompleted,
   withLessonVisit,
   withNotebookEntry,
@@ -73,5 +74,53 @@ describe("sessions, bookmarks, notebook", () => {
     expect(s.notebook).toHaveLength(1);
     expect(s.notebook[0].title).toBe("B");
     expect(withoutNotebookEntry(s, "n1").notebook).toHaveLength(0);
+  });
+});
+
+describe("exam attempts", () => {
+  const attempt = {
+    id: "exam-1",
+    startedAt: "2026-12-01T10:00:00.000Z",
+    finishedAt: "2026-12-01T10:08:00.000Z",
+    durationSeconds: 480,
+    timeLimitMinutes: 10,
+    timedOut: false,
+    scopeLabel: "All lessons",
+    total: 2,
+    correct: 1,
+    questionIds: ["q1", "q2"],
+  };
+  const evidence = (questionId: string, correct: boolean) => ({
+    questionId,
+    topicKey: "a/b/c",
+    subjectKey: "a/b",
+    difficulty: "beginner" as const,
+    correct,
+    answeredAt: "2026-12-01T10:08:00.000Z",
+  });
+
+  it("parses old saves without the field as an empty list", () => {
+    const old = JSON.stringify({ ...defaultState(), examAttempts: undefined });
+    expect(parseState(old).examAttempts).toEqual([]);
+  });
+
+  it("keeps valid attempts and drops malformed ones", () => {
+    const raw = JSON.stringify({
+      ...defaultState(),
+      examAttempts: [attempt, { ...attempt, id: 5 }, { ...attempt, correct: 3 }, "junk", { ...attempt, timeLimitMinutes: -1 }],
+    });
+    expect(parseState(raw).examAttempts).toEqual([attempt]);
+  });
+
+  it("records the attempt, first-attempt evidence, and a study session", () => {
+    const before = withAnswer(defaultState(), evidence("q1", false));
+    const after = withExamAttempt(before, attempt, [evidence("q1", true), evidence("q2", true)]);
+    expect(after.examAttempts).toEqual([attempt]);
+    // q1 was already answered in a lesson, so only q2 is new evidence
+    expect(after.evidence.map((e) => [e.questionId, e.correct])).toEqual([
+      ["q1", false],
+      ["q2", true],
+    ]);
+    expect(after.sessions.at(-1)).toMatchObject({ activity: "exam", durationSeconds: 480 });
   });
 });

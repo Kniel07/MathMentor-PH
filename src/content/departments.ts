@@ -437,6 +437,7 @@ export const departments: Department[] = [
         "college",
         "Divisibility, primes, and modular arithmetic.",
         ["Divisibility", "Prime numbers", "Modular arithmetic", "Congruences"],
+        { "modular-arithmetic": ["modular-arithmetic-and-congruences"] },
       ),
       subject(
         "Discrete Mathematics",

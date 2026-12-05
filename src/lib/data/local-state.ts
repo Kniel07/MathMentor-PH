@@ -2,6 +2,7 @@ import { DEFAULT_THRESHOLDS } from "@/lib/mastery/mastery";
 import type {
   AnswerEvidence,
   Bookmark,
+  ExamAttempt,
   LearnerProfile,
   LessonProgress,
   NotebookEntry,
@@ -22,6 +23,8 @@ export interface LocalState {
   sessions: StudySession[];
   notebook: NotebookEntry[];
   bookmarks: Bookmark[];
+  /** Added after v1 shipped; older saves parse with an empty list. */
+  examAttempts: ExamAttempt[];
 }
 
 export const STORAGE_KEY = "mathmentor-ph:v1";
@@ -29,6 +32,7 @@ export const STORAGE_KEY = "mathmentor-ph:v1";
 /** Keep local history bounded so localStorage never fills up. */
 export const MAX_SESSIONS = 1000;
 export const MAX_EVIDENCE = 5000;
+export const MAX_EXAM_ATTEMPTS = 100;
 
 export function defaultState(): LocalState {
   return {
@@ -39,6 +43,7 @@ export function defaultState(): LocalState {
     sessions: [],
     notebook: [],
     bookmarks: [],
+    examAttempts: [],
   };
 }
 
@@ -74,6 +79,9 @@ export function parseState(raw: string | null): LocalState {
       sessions: Array.isArray(data.sessions) ? (data.sessions as StudySession[]) : [],
       notebook: Array.isArray(data.notebook) ? (data.notebook as NotebookEntry[]) : [],
       bookmarks: Array.isArray(data.bookmarks) ? (data.bookmarks as Bookmark[]) : [],
+      examAttempts: Array.isArray(data.examAttempts)
+        ? data.examAttempts.filter(isExamAttempt).slice(-MAX_EXAM_ATTEMPTS)
+        : [],
     };
   } catch {
     return base;
@@ -122,6 +130,41 @@ export function withLessonCompleted(s: LocalState, key: string, title: string, n
 export function withAnswer(s: LocalState, e: AnswerEvidence): LocalState {
   if (s.evidence.some((x) => x.questionId === e.questionId)) return s;
   return { ...s, evidence: [...s.evidence, e].slice(-MAX_EVIDENCE) };
+}
+
+function isExamAttempt(v: unknown): v is ExamAttempt {
+  if (!isObject(v)) return false;
+  const nonNegInt = (n: unknown) => typeof n === "number" && Number.isInteger(n) && n >= 0;
+  return (
+    typeof v.id === "string" &&
+    typeof v.startedAt === "string" &&
+    typeof v.finishedAt === "string" &&
+    typeof v.scopeLabel === "string" &&
+    nonNegInt(v.total) &&
+    nonNegInt(v.correct) &&
+    (v.correct as number) <= (v.total as number) &&
+    nonNegInt(v.durationSeconds) &&
+    (v.timeLimitMinutes === null || nonNegInt(v.timeLimitMinutes)) &&
+    typeof v.timedOut === "boolean" &&
+    Array.isArray(v.questionIds) &&
+    v.questionIds.every((q) => typeof q === "string")
+  );
+}
+
+/**
+ * Records a finished exam: the attempt summary, each answer as mastery
+ * evidence (first attempt per question only, like lessons), and the time
+ * spent as a study session.
+ */
+export function withExamAttempt(s: LocalState, attempt: ExamAttempt, answers: AnswerEvidence[]): LocalState {
+  let next = { ...s, examAttempts: [...s.examAttempts, attempt].slice(-MAX_EXAM_ATTEMPTS) };
+  for (const a of answers) next = withAnswer(next, a);
+  return withSession(next, {
+    startedAt: attempt.startedAt,
+    durationSeconds: attempt.durationSeconds,
+    activity: "exam",
+    label: `Practice exam: ${attempt.scopeLabel}`,
+  });
 }
 
 export function withSession(s: LocalState, session: StudySession): LocalState {

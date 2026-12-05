@@ -422,6 +422,58 @@ describe("mathematical verification — Phase 2 lessons", () => {
   });
 });
 
+describe("mathematical verification — modular arithmetic", () => {
+  const mod = (a: number, n: number) => ((a % n) + n) % n;
+  const powMod = (b: bigint, e: bigint, m: bigint) => {
+    let r = BigInt(1);
+    let x = b % m;
+    for (let k = e; k > BigInt(0); k >>= BigInt(1)) {
+      if (k & BigInt(1)) r = (r * x) % m;
+      x = (x * x) % m;
+    }
+    return r;
+  };
+  const solve = (a: number, b: number, n: number) => [...Array(n).keys()].filter((x) => mod(a * x - b, n) === 0);
+  const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+  it("examples", () => {
+    expect(mod(17 - 2, 5)).toBe(0);
+    expect(mod(-7, 5)).toBe(3);
+    expect(days[(6 + 100) % 7]).toBe("Monday"); // Saturday = 6
+    expect(BigInt(2) ** BigInt(50)).toBe(BigInt(1125899906842624));
+    expect(powMod(BigInt(2), BigInt(50), BigInt(7))).toBe(BigInt(4));
+    expect((BigInt(2) ** BigInt(50) - BigInt(4)) % BigInt(7)).toBe(BigInt(0));
+    expect([1, 2, 3, 4].map((k) => 3 ** k % 10)).toEqual([3, 9, 7, 1]);
+    expect(powMod(BigInt(3), BigInt(2026), BigInt(10))).toBe(BigInt(9));
+    expect(2026 % 4).toBe(2);
+    expect(solve(3, 4, 7)).toEqual([6]);
+    expect((3 * 5) % 7).toBe(1);
+  });
+
+  it("common mistakes", () => {
+    expect(mod(-7 - -2, 5)).toBe(0);
+    expect(2 ** 10 % 7).toBe(2);
+    expect(2 ** 3 % 7).toBe(1);
+    expect(solve(6, 4, 8)).toEqual([2, 6]);
+    expect(solve(3, 2, 8)).toEqual([6]); // the wrong cancellation loses x = 2
+    expect(solve(3, 2, 4)).toEqual([2]);
+  });
+
+  it("practice and quiz", () => {
+    expect(mod(47, 6)).toBe(5);
+    expect(mod(-13, 5)).toBe(2);
+    expect([mod(25 - 4, 6), mod(17 - 2, 4), mod(38 - 3, 7), mod(40 - 2, 3)].map((r) => r === 0)).toEqual([false, false, true, false]);
+    expect(solve(2, 1, 9)).toEqual([5]);
+    expect(days[(1 + 30) % 7]).toBe("Wednesday");
+    expect([1, 2, 3, 4].map((k) => 7 ** k % 10)).toEqual([7, 9, 3, 1]);
+    expect(powMod(BigInt(7), BigInt(2026), BigInt(10))).toBe(BigInt(9));
+    expect(solve(4, 3, 5)).toEqual([2]);
+    expect(solve(2, 1, 4)).toEqual([]);
+    expect(solve(3, 1, 4)).toEqual([3]);
+    expect(solve(2, 2, 4)).toEqual([1, 3]);
+  });
+});
+
 describe("lesson visuals", () => {
   it("every plot expression compiles and every labelled point lies on a curve", async () => {
     const { compileExpression } = await import("@/lib/math/expression");

@@ -24,9 +24,9 @@ Legend: ✅ done · 🟡 partial · ⬜ not started
 - ✅ Framework references without invented competency codes
 - ✅ Curriculum search (subjects, topics, lessons; works offline)
 - ✅ Lesson graphs from data (function plots, right-triangle diagrams), checked by tests
-- 🟡 Lesson content: 10 of 264 topics — GCF & LCM, linear equations, quadratic formula, Pythagorean theorem,
+- 🟡 Lesson content: 11 of 264 topics — GCF & LCM, linear equations, quadratic formula, Pythagorean theorem,
   right-triangle trigonometry, composition of functions, mean/median/mode, permutations & combinations,
-  derivative rules, writing learning objectives (no lessons yet in Advanced College Mathematics or Word Problem Mastery, which uses problems)
+  derivative rules, modular arithmetic, writing learning objectives (Word Problem Mastery uses problems instead of lessons)
 - ⬜ Filipino translations
 - ⬜ Verified DepEd/CHED competency codes per lesson
 
@@ -36,7 +36,8 @@ Legend: ✅ done · 🟡 partial · ⬜ not started
 - ✅ Evidence-based mastery (first attempt, difficulty-weighted, confidence-discounted, configurable levels)
 - ✅ Progress page: subject/topic mastery, 14-day activity chart with table view
 - ⬜ Question bank beyond lesson items; other question types
-- ⬜ Examination Center (timed, randomized, server-graded)
+- ✅ Practice exams: timed/untimed, randomized questions and choices, review, attempt history, mastery evidence
+- ⬜ Server-graded examinations (keys never sent to the browser) — Backend phase
 
 ## Phase 4 — Problem Solving
 
@@ -47,7 +48,9 @@ Legend: ✅ done · 🟡 partial · ⬜ not started
 
 ## Phases 5–9
 
-- ⬜ Mathematics Lab (JSXGraph)
+- ✅ Mathematics Lab: function grapher (safe evaluator with parameters and implicit multiplication,
+  sliders, trace, table of values, zoom and window presets); graph colours validated for colour-vision deficiency
+- ⬜ Lab: limits/derivatives, Riemann sums, geometric constructions (JSXGraph), probability distributions
 - ⬜ Backend: Supabase schema + RLS, auth, sync local data on first sign-in
 - ⬜ AI Tutor (server-side, rate-limited)
 - ⬜ Teacher Toolkit (review gate on generated materials)
