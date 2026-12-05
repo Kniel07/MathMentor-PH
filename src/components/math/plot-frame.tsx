@@ -78,10 +78,23 @@ export function formatTick(t: number): string {
 }
 
 /** Grid, axes, and tick labels. Render inside an <svg> using the same scales. */
-export function PlotGrid({ x, y, W = PLOT_W, H = PLOT_H }: { x: Range; y: Range; W?: number; H?: number }) {
+export function PlotGrid({
+  x,
+  y,
+  W = PLOT_W,
+  H = PLOT_H,
+  yAxisAtLeft = false,
+}: {
+  x: Range;
+  y: Range;
+  W?: number;
+  H?: number;
+  /** Draw the y-axis at the left edge instead of at x = 0 (e.g. for distributions centered away from 0). */
+  yAxisAtLeft?: boolean;
+}) {
   const { sx, sy } = makeScales(x, y, W, H);
   const axisY = Math.min(Math.max(sy(0), 0), H);
-  const axisX = Math.min(Math.max(sx(0), 0), W);
+  const axisX = yAxisAtLeft ? 0 : Math.min(Math.max(sx(0), 0), W);
   const xt = ticks(x[0], x[1]);
   const yt = ticks(y[0], y[1]);
   return (
@@ -95,7 +108,7 @@ export function PlotGrid({ x, y, W = PLOT_W, H = PLOT_H }: { x: Range; y: Range;
       <line x1={0} x2={W} y1={axisY} y2={axisY} stroke="currentColor" strokeWidth={1.5} />
       <line y1={0} y2={H} x1={axisX} x2={axisX} stroke="currentColor" strokeWidth={1.5} />
       {xt
-        .filter((t) => t !== 0)
+        .filter((t) => t !== 0 || yAxisAtLeft)
         .map((t) => (
           <text key={`tx${t}`} x={sx(t)} y={axisY + 15} fontSize={11} textAnchor="middle" fill="currentColor">
             {formatTick(t)}

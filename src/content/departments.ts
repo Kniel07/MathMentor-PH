@@ -311,7 +311,11 @@ export const departments: Department[] = [
           "Probability distributions",
           "Normal distribution",
         ],
-        { "combinations": ["permutations-and-combinations"] },
+        {
+          combinations: ["permutations-and-combinations"],
+          "probability-distributions": ["the-binomial-distribution"],
+          "normal-distribution": ["the-normal-distribution-and-z-scores"],
+        },
       ),
       subject(
         "Inferential Statistics",

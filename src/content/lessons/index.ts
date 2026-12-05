@@ -1,4 +1,5 @@
 import type { Lesson } from "@/types/curriculum";
+import { binomialDistributionLesson } from "./binomial-distribution";
 import { centralTendencyLesson } from "./central-tendency";
 import { combinationsLesson } from "./combinations";
 import { compositeFunctionsLesson } from "./composite-functions";
@@ -8,6 +9,7 @@ import { learningObjectivesLesson } from "./learning-objectives";
 import { limitsLesson } from "./limits";
 import { linearEquationsLesson } from "./linear-equations";
 import { modularArithmeticLesson } from "./modular-arithmetic";
+import { normalDistributionLesson } from "./normal-distribution";
 import { pythagoreanTheoremLesson } from "./pythagorean-theorem";
 import { quadraticFormulaLesson } from "./quadratic-formula";
 import { riemannSumsLesson } from "./riemann-sums";
@@ -26,6 +28,8 @@ export const lessons: Lesson[] = [
   compositeFunctionsLesson,
   centralTendencyLesson,
   combinationsLesson,
+  binomialDistributionLesson,
+  normalDistributionLesson,
   limitsLesson,
   derivativeRulesLesson,
   riemannSumsLesson,

@@ -10,7 +10,6 @@ export const metadata: Metadata = { title: "Mathematics Lab" };
 
 const COMING_NEXT = [
   { name: "Geometric constructions", detail: "Draggable points, lines, circles, and triangle centers." },
-  { name: "Probability distributions", detail: "Binomial and normal distributions with adjustable parameters." },
 ];
 
 export default function LabPage() {
@@ -18,7 +17,7 @@ export default function LabPage() {
     <div>
       <PageHeader
         title="Mathematics Lab"
-        description="Change a value and immediately see the effect: graph functions with sliders, watch secant lines become tangents, and see Riemann sums converge to an integral. Everything runs on your device, so it also works offline."
+        description="Change a value and immediately see the effect: graph functions with sliders, watch secant lines become tangents, see Riemann sums converge to an integral, and explore binomial and normal probabilities. Everything runs on your device, so it also works offline."
       />
 
       {/* The tools read the URL (?tool=…), so they render on the client inside a Suspense boundary. */}
@@ -33,7 +32,7 @@ export default function LabPage() {
             <CalendarClock aria-hidden /> Planned
           </Badge>
         </h2>
-        <p className="mb-4 text-sm text-muted-foreground">These tools are designed but not built yet.</p>
+        <p className="mb-4 text-sm text-muted-foreground">This tool is designed but not built yet.</p>
         <div className="grid gap-4 sm:grid-cols-2">
           {COMING_NEXT.map((c) => (
             <Card key={c.name}>

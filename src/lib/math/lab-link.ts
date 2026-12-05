@@ -8,11 +8,12 @@ import { MAX_SUBINTERVALS, SUM_METHODS, type SumMethod } from "@/lib/math/calcul
  * and expressions are still validated by the evaluator when used.
  */
 
-export type LabTool = "graph" | "derivative" | "integral";
+export type LabTool = "graph" | "derivative" | "integral" | "probability";
 export const LAB_TOOLS: { id: LabTool; label: string }[] = [
   { id: "graph", label: "Graph functions" },
   { id: "derivative", label: "Derivatives" },
   { id: "integral", label: "Integrals" },
+  { id: "probability", label: "Probability" },
 ];
 
 export interface LabLinkState {
@@ -22,6 +23,11 @@ export interface LabLinkState {
   b?: number;
   n?: number;
   method?: SumMethod;
+  /** Probability tool. */
+  dist?: "binomial" | "normal";
+  p?: number;
+  mu?: number;
+  sigma?: number;
 }
 
 interface ParamsLike {
@@ -42,6 +48,9 @@ export function parseLabLink(params: ParamsLike): LabLinkState {
   const f = params.get("f");
   const n = num(params.get("n"));
   const method = params.get("method");
+  const dist = params.get("dist");
+  const p = num(params.get("p"));
+  const sigma = num(params.get("sigma"));
   return {
     tool,
     f: f && f.length <= MAX_EXPRESSION_LENGTH ? f : undefined,
@@ -49,6 +58,10 @@ export function parseLabLink(params: ParamsLike): LabLinkState {
     b: num(params.get("b")),
     n: n !== undefined && Number.isInteger(n) && n >= 1 && n <= MAX_SUBINTERVALS ? n : undefined,
     method: SUM_METHODS.some((m) => m.id === method) ? (method as SumMethod) : undefined,
+    dist: dist === "binomial" || dist === "normal" ? dist : undefined,
+    p: p !== undefined && p >= 0 && p <= 1 ? p : undefined,
+    mu: num(params.get("mu")),
+    sigma: sigma !== undefined && sigma > 0 ? sigma : undefined,
   };
 }
 
@@ -59,5 +72,9 @@ export function labHref(state: LabLinkState): string {
   if (state.b !== undefined) q.set("b", String(state.b));
   if (state.n !== undefined) q.set("n", String(state.n));
   if (state.method !== undefined) q.set("method", state.method);
+  if (state.dist !== undefined) q.set("dist", state.dist);
+  if (state.p !== undefined) q.set("p", String(state.p));
+  if (state.mu !== undefined) q.set("mu", String(state.mu));
+  if (state.sigma !== undefined) q.set("sigma", String(state.sigma));
   return `/lab?${q.toString()}`;
 }

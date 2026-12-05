@@ -1,6 +1,8 @@
 import katex from "katex";
 import { describe, expect, it } from "vitest";
 import { splitMath } from "@/lib/math/segments";
+import { compileExpression } from "@/lib/math/expression";
+import { normalCdf, normalPdf, normalRange } from "@/lib/math/probability";
 import { departments } from "./departments";
 import { lessons } from "./lessons";
 import { wordProblemCategories, wordProblems } from "./word-problems";
@@ -545,8 +547,14 @@ describe("mathematical verification — calculus pack", () => {
       expect(url.pathname).toBe("/lab");
       const state = parseLabLink(url.searchParams);
       expect(state.tool).not.toBe("graph");
-      expect(state.f).toBeDefined();
-      expect(() => compileExpression(state.f!)).not.toThrow();
+      if (state.tool === "probability") {
+        expect(state.dist).toBeDefined();
+        if (state.dist === "binomial") expect([state.n, state.p].every((v) => v !== undefined)).toBe(true);
+        else expect([state.mu, state.sigma].every((v) => v !== undefined)).toBe(true);
+      } else {
+        expect(state.f).toBeDefined();
+        expect(() => compileExpression(state.f!)).not.toThrow();
+      }
     }
   });
 });
@@ -644,5 +652,80 @@ describe("word problems — coverage and Phase 2 verification", () => {
     expect(6 ** 4 - 5 ** 4).toBe(671);
     expect(4 * 125 + 6 * 25 + 4 * 5 + 1).toBe(671);
     expect((671 / 1296).toFixed(3)).toBe("0.518");
+  });
+});
+
+describe("mathematical verification — probability pack", () => {
+  const C = (n: number, k: number) => {
+    let c = 1;
+    for (let i = 1; i <= k; i++) c = (c * (n - k + i)) / i;
+    return c;
+  };
+  const pmf = (n: number, p: number, k: number) => C(n, k) * p ** k * (1 - p) ** (n - k);
+  const r4 = (v: number) => v.toFixed(4);
+
+  it("binomial lesson", () => {
+    expect(C(5, 3) / 32).toBe(0.3125);
+    expect([0, 1, 2, 3, 4, 5].map((k) => C(5, k))).toEqual([1, 5, 10, 10, 5, 1]);
+    expect([7, 8, 9, 10].map((k) => C(10, k))).toEqual([120, 45, 10, 1]);
+    expect(120 * 27 + 45 * 9 + 10 * 3 + 1).toBe(3676);
+    expect(4 ** 10).toBe(1048576);
+    const guess = [7, 8, 9, 10].reduce((s, k) => s + pmf(10, 0.25, k), 0);
+    expect(guess).toBeCloseTo(3676 / 1048576, 15);
+    expect((3676 / 1048576).toFixed(6)).toBe("0.003506");
+    expect(Math.round(1048576 / 3676)).toBe(285);
+    expect(r4(0.75 ** 10)).toBe("0.0563");
+    expect(Math.sqrt(1.8).toFixed(2)).toBe("1.34");
+    expect(0.9 ** 19).toBeCloseTo(0.13509, 5);
+    expect((0.9 ** 20).toFixed(5)).toBe("0.12158");
+    expect((20 * 0.1 * 0.9 ** 19).toFixed(5)).toBe("0.27017");
+    expect(r4(pmf(20, 0.1, 0) + pmf(20, 0.1, 1))).toBe("0.3917");
+    expect(r4(2.9 * 0.9 ** 19)).toBe("0.3917");
+    // practice and quiz
+    expect(pmf(6, 0.5, 2)).toBeCloseTo(15 / 64, 15);
+    expect(50 * 0.2).toBe(10);
+    expect(Math.sqrt(100 * 0.25)).toBe(5);
+    expect(r4(pmf(6, 0.7, 4))).toBe("0.3241");
+    expect((0.9 ** 8).toFixed(5)).toBe("0.43047");
+    expect(pmf(8, 0.9, 7).toFixed(5)).toBe("0.38264");
+    expect(r4(pmf(8, 0.9, 7) + pmf(8, 0.9, 8))).toBe("0.8131");
+    expect(r4(pmf(8, 0.9, 6) + pmf(8, 0.9, 7) + pmf(8, 0.9, 8))).toBe("0.9619");
+    expect(r4(1 - 0.9 ** 20)).toBe("0.8784");
+    expect(r4(pmf(20, 0.1, 1))).toBe("0.2702");
+  });
+
+  it("normal lesson", () => {
+    const z = (x: number, mu: number, s: number) => (x - mu) / s;
+    expect(r4(normalCdf(1.25))).toBe("0.8944");
+    expect(r4(1 - 0.8944)).toBe("0.1056");
+    expect(z(87, 75, 8)).toBe(1.5);
+    expect(r4(normalCdf(1.5))).toBe("0.9332");
+    expect(r4(1 - normalCdf(87, 75, 8))).toBe("0.0668");
+    expect([z(154, 160, 6), z(172, 160, 6)]).toEqual([-1, 2]);
+    expect(normalCdf(2).toFixed(5)).toBe("0.97725");
+    expect(normalCdf(-1).toFixed(5)).toBe("0.15866");
+    expect(normalCdf(1).toFixed(5)).toBe("0.84134");
+    expect(r4(normalRange(154, 172, 160, 6))).toBe("0.8186");
+    expect(0.34 + 0.475).toBeCloseTo(0.815, 12);
+    expect(r4(normalCdf(1.28))).toBe("0.8997");
+    expect(75 + 1.28 * 8).toBeCloseTo(85.24, 12);
+    expect(normalCdf(1.2816)).toBeCloseTo(0.9, 4);
+    expect((75 + 1.2816 * 8).toFixed(2)).toBe("85.25");
+    expect(r4(normalRange(-2, 2))).toBe("0.9545");
+    // visual: standard normal density matches the formula and peaks near 0.4
+    const density = compileExpression("exp(-x^2/2)/sqrt(2pi)");
+    for (const x of [-2, 0, 0.7]) expect(density(x)).toBeCloseTo(normalPdf(x), 14);
+    expect(density(0)).toBeCloseTo(0.4, 2);
+    // practice and quiz
+    expect(z(90, 75, 10)).toBe(1.5);
+    expect(normalCdf(0)).toBe(0.5);
+    expect(r4(1 - 0.9332)).toBe("0.0668");
+    expect(r4(normalCdf(83, 75, 8))).toBe("0.8413");
+    expect(z(70, 75, 8)).toBe(-0.625);
+    expect(r4(normalCdf(0.625))).toBe("0.7340");
+    expect(r4(normalRange(70, 80, 75, 8))).toBe("0.4680");
+    expect(r4(1 - normalCdf(40, 30, 5))).toBe("0.0228");
+    expect(normalCdf(1.645)).toBeCloseTo(0.95, 4);
+    expect(normalCdf(1.96)).toBeCloseTo(0.975, 4);
   });
 });

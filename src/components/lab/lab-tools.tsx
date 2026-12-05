@@ -7,6 +7,7 @@ import { LAB_TOOLS, type LabLinkState, type LabTool, parseLabLink } from "@/lib/
 import { DerivativeExplorer } from "./derivative-explorer";
 import { FunctionGrapher } from "./function-grapher";
 import { IntegralExplorer } from "./integral-explorer";
+import { ProbabilityExplorer } from "./probability-explorer";
 
 /**
  * Tabbed Lab tools. The URL (`?tool=…&f=…`) selects the tool and seeds its
@@ -46,10 +47,11 @@ function LabToolsInner({ link }: { link: LabLinkState }) {
   const g = seed("graph");
   const d = seed("derivative");
   const i = seed("integral");
+  const pr = seed("probability");
 
   return (
     <div>
-      <div role="tablist" aria-label="Lab tools" className="mb-4 flex gap-1 overflow-x-auto rounded-xl border bg-card p-1">
+      <div role="tablist" aria-label="Lab tools" className="mb-4 grid grid-cols-2 gap-1 rounded-xl border bg-card p-1 sm:flex">
         {LAB_TOOLS.map((t, idx) => (
           <button
             key={t.id}
@@ -85,6 +87,15 @@ function LabToolsInner({ link }: { link: LabLinkState }) {
           {t.id === "derivative" && <DerivativeExplorer initialExpr={d?.f} initialA={d?.a} />}
           {t.id === "integral" && (
             <IntegralExplorer initialExpr={i?.f} initialA={i?.a} initialB={i?.b} initialN={i?.n} initialMethod={i?.method} />
+          )}
+          {t.id === "probability" && (
+            <ProbabilityExplorer
+              initialDist={pr?.dist}
+              initialN={pr?.n}
+              initialP={pr?.p}
+              initialMu={pr?.mu}
+              initialSigma={pr?.sigma}
+            />
           )}
         </div>
       ))}

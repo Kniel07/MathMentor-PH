@@ -18,4 +18,14 @@ describe("lab links", () => {
     expect(parse("tool=integral&n=0").n).toBeUndefined();
     expect(parse("tool=derivative&a=-1.5").a).toBe(-1.5);
   });
+
+  it("parses probability links defensively", () => {
+    const state = { tool: "probability" as const, dist: "binomial" as const, n: 20, p: 0.3 };
+    expect(parse(labHref(state).split("?")[1])).toEqual(state);
+    expect(parse("tool=probability&dist=normal&mu=100&sigma=15")).toMatchObject({ dist: "normal", mu: 100, sigma: 15 });
+    const bad = parse("tool=probability&dist=poisson&p=1.5&sigma=-2");
+    expect(bad.dist).toBeUndefined();
+    expect(bad.p).toBeUndefined();
+    expect(bad.sigma).toBeUndefined();
+  });
 });
