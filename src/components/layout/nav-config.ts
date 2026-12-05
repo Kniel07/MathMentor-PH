@@ -29,7 +29,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/lab", label: "Mathematics Lab", icon: FlaskConical },
   { href: "/exams", label: "Examinations", icon: ClipboardCheck },
   { href: "/notebook", label: "Notebook", icon: NotebookPen },
-  { href: "/teacher-toolkit", label: "Teacher Toolkit", icon: Presentation, planned: true },
+  { href: "/teacher-toolkit", label: "Teacher Toolkit", icon: Presentation },
   { href: "/progress", label: "Progress", icon: ChartNoAxesCombined },
   { href: "/settings", label: "Settings", icon: Settings },
 ];

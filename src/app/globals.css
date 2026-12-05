@@ -138,3 +138,23 @@
 .katex {
   font-size: 1.08em;
 }
+
+/* Printouts (lesson plans, quizzes, rubrics) are always dark ink on white,
+   even when the app is in dark mode. App chrome is hidden with print:hidden. */
+@media print {
+  :root,
+  .dark {
+    --background: #fff;
+    --foreground: #111;
+    --card: #fff;
+    --card-foreground: #111;
+    --muted: #f2f2f2;
+    --muted-foreground: #444;
+    --border: #bbb;
+    color-scheme: light;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+}

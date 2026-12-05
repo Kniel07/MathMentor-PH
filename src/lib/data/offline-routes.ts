@@ -18,6 +18,10 @@ export function getOfflineRoutes(): string[] {
     "/lab",
     "/exams",
     "/teacher-toolkit",
+    "/teacher-toolkit/objectives",
+    "/teacher-toolkit/lesson-plans",
+    "/teacher-toolkit/quiz",
+    "/teacher-toolkit/rubrics",
     "/offline",
   ];
   const departments = getDepartments().flatMap((d) => [

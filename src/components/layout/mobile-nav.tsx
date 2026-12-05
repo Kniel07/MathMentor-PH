@@ -20,7 +20,7 @@ export function MobileNav() {
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b bg-background/90 pt-[env(safe-area-inset-top)] pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-30 flex print:hidden items-center justify-between border-b bg-background/90 pt-[env(safe-area-inset-top)] pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))] backdrop-blur lg:hidden">
         <div className="flex h-14 items-center">
           <Logo />
         </div>
@@ -55,7 +55,7 @@ export function MobileNav() {
 
       <nav
         aria-label="Quick navigation"
-        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] backdrop-blur lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 grid print:hidden grid-cols-4 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] backdrop-blur lg:hidden"
       >
         {tabs.map(({ href, label, icon: Icon }) => {
           const active = isActive(pathname, href);

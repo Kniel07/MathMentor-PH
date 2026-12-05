@@ -4,7 +4,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 export function AppSidebar() {
   return (
-    <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r bg-sidebar lg:flex">
+    <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r bg-sidebar lg:flex print:hidden">
       <div className="flex h-16 items-center px-5">
         <Logo />
       </div>
